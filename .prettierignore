@@ -28,3 +28,4 @@ yarn.lock
 results
 web/data
 web/public/*.bundle.js
+web/front/

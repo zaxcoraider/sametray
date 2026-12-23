@@ -1,21 +1,22 @@
 // The app server. It holds the pretend accounts' TESTNET keys, so the browser never sees them.
 // A visitor can also join with their own wallet ('guest'). We hold no key for it and can't open its receipts.
 // Each screen's data is decrypted with that person's own key: the till code never asks for a split.
-import { createHash } from 'node:crypto';
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
-import { extname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isAddress, zeroAddress } from 'viem';
 import { joinCanteen, makeCanteen, REFUND_WINDOW, STUDENTS } from '../scripts/canteen.mjs';
 import { encrypt } from '../scripts/encrypt.mjs';
 import { fhe, pub, read, w } from '../scripts/lib-testnet.mjs';
-import { NODES } from './public/check.js';
+import { files, headersFor } from './pages.mjs';
 import { LIMITS, openTables, Problem } from './tables.mjs';
 
 const PORT = Number(process.env.PORT ?? 4173);
 // Set PUBLIC_HOST (like sametray.example.com) only when the app is meant to be online.
 const HOST = process.env.PUBLIC_HOST;
+// The copy of our pages on Vercel, and the secret that shows a call really came through it.
+const { FRONT_HOST, FRONT_SECRET } = process.env;
 const { abi, bytecode } = read('../artifacts/contracts/SameTray.sol/SameTray.json');
 const usd = (v) => Number(v) / 1e6;
 const get = (address, functionName, args = [], more = {}) =>
@@ -342,52 +343,26 @@ const doing = {
 // These make sense in a canteen nobody has used yet, so they can open one for a new visitor.
 const opens = ['/api/order', '/api/aid', '/api/join'];
 
-const types = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css',
-  '.js': 'text/javascript',
-  '.json': 'application/json',
-  '.woff2': 'font/woff2',
-};
-const files = {
-  '/': 'public/index.html',
-  '/sponsor': 'public/sponsor.html',
-  '/proof': 'public/proof.html',
-  '/proof.json': '../results/testnet-token.json', // public addresses and transaction hashes only
-};
-for (const f of [
-  'style.css',
-  'ui.js',
-  'app.js',
-  'sponsor.js',
-  'proof.js',
-  'check.js',
-  'wallet.bundle.js',
-  'nym.bundle.js',
-])
-  files['/' + f] = 'public/' + f;
-for (const n of [400, 500, 600, 700])
-  files[`/barlow-${n}.woff2`] =
-    `../node_modules/@fontsource/barlow-semi-condensed/files/barlow-semi-condensed-latin-${n}-normal.woff2`;
-
-// The visitor's own wallet part talks to the network and to Zama directly, never through us.
-const WALLET =
-  "; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' data: blob: " +
-  `${NODES.join(' ')} https://ethereum-sepolia-rpc.publicnode.com https://relayer.testnet.zama.org ` +
-  'https://zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com ' + // Zama's public encryption key
-  'https://validator.nymtech.net wss:'; // only used when a visitor turns on Nym
-
 const TROUBLE = 'The test network did not answer. Wait a few seconds and try again.';
 const hosts = HOST ? [HOST] : [`localhost:${PORT}`, `127.0.0.1:${PORT}`];
 const site = (host) => (HOST ? 'https://' : 'http://') + host;
-// Online, the host's proxy adds the visitor's real address at the end of this header.
+const digest = (v) => createHash('sha256').update(v).digest();
+const viaFront = (req) =>
+  Boolean(FRONT_HOST && FRONT_SECRET) &&
+  timingSafeEqual(digest(req.headers['x-front-secret'] ?? ''), digest(FRONT_SECRET));
+// Online, the host's proxy adds the visitor's real address at the end of x-forwarded-for. For a call through
+// Vercel that is Vercel's own address, so we use the one Vercel reports. Anyone else could make that one up.
 const ipOf = (req) =>
-  (HOST && req.headers['x-forwarded-for']?.split(',').at(-1).trim()) || req.socket.remoteAddress || 'unknown';
+  (viaFront(req) && req.headers['x-vercel-forwarded-for']?.split(',')[0].trim()) ||
+  (HOST && req.headers['x-forwarded-for']?.split(',').at(-1).trim()) ||
+  req.socket.remoteAddress ||
+  'unknown';
 
 async function bodyOf(req) {
   need(
     req.headers['content-type'] === 'application/json' &&
-      (!req.headers.origin || req.headers.origin === site(req.headers.host)),
+      (!req.headers.origin ||
+        req.headers.origin === (viaFront(req) ? `https://${FRONT_HOST}` : site(req.headers.host))),
     'Not allowed.',
   );
   let raw = '';
@@ -449,16 +424,7 @@ createServer(async (req, res) => {
     }
     const file = req.method === 'GET' && Object.hasOwn(files, path) && files[path];
     if (!file) return reply(404, { error: 'Not found.' });
-    // The proof page reads the network itself, so the visitor doesn't have to trust this server.
-    const connect = path === '/proof' ? `; connect-src 'self' ${NODES.join(' ')}` : path === '/' ? WALLET : '';
-    res.writeHead(200, {
-      'content-type': types[extname(file)],
-      'content-security-policy': `default-src 'self'; frame-ancestors 'none'${connect}`,
-      'x-content-type-options': 'nosniff',
-      // Lets the browser hide amounts on several processor cores at once, which is much faster.
-      'cross-origin-opener-policy': 'same-origin',
-      'cross-origin-embedder-policy': 'require-corp',
-    });
+    res.writeHead(200, headersFor(path));
     res.end(readFileSync(new URL('./' + file, import.meta.url)));
   } catch (e) {
     if (!(e instanceof Problem)) console.error(e);

@@ -12,3 +12,5 @@ ignition/deployments/
 .DS_Store
 *.log
 web/public/*.bundle.js
+web/front/
+.vercel/
