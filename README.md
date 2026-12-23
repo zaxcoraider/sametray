@@ -66,6 +66,7 @@ Before connecting a wallet, a visitor can press "Hide my internet address first"
 - **Not covered:** a wallet app sends payments through its own servers, which see the real address. The page itself and Zama's public key files load before Nym starts.
 - **Full protection, slower:** Nym's cover traffic and random delays stay on, which makes it harder to match people by timing. A whole lunch takes about 4 to 5 minutes instead of about 1.
 - Exits are shared, so this doesn't give each student their own address.
+- **Measured:** every connection, the address check, the bypass check and the speeds are in the [Nym routing report](docs/nym-report.md).
 
 ## How we tested the privacy
 
