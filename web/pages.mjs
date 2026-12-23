@@ -14,6 +14,8 @@ export const files = {
   '/': 'public/index.html',
   '/sponsor': 'public/sponsor.html',
   '/proof': 'public/proof.html',
+  '/guess': 'public/guess.html',
+  '/guess.json': '../results/guess.json', // the lunches and the locked answers, never the answers
   '/proof.json': '../results/testnet-token.json', // public addresses and transaction hashes only
 };
 for (const f of [
@@ -22,6 +24,7 @@ for (const f of [
   'app.js',
   'sponsor.js',
   'proof.js',
+  'guess.js',
   'check.js',
   'wallet.bundle.js',
   'nym.bundle.js',
@@ -39,8 +42,12 @@ const WALLET =
   'https://validator.nymtech.net wss:'; // only used when a visitor turns on Nym
 
 export function headersFor(path) {
-  // The proof page reads the network itself, so the visitor doesn't have to trust this server.
-  const connect = path === '/proof' ? `; connect-src 'self' ${NODES.join(' ')}` : path === '/' ? WALLET : '';
+  // These pages read the network themselves, so the visitor doesn't have to trust this server.
+  const connect = ['/proof', '/guess'].includes(path)
+    ? `; connect-src 'self' ${NODES.join(' ')}`
+    : path === '/'
+      ? WALLET
+      : '';
   return {
     'content-type': types[extname(files[path])],
     'content-security-policy': `default-src 'self'; frame-ancestors 'none'${connect}`,

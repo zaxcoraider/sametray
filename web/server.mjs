@@ -10,6 +10,7 @@ import { joinCanteen, makeCanteen, REFUND_WINDOW, STUDENTS } from '../scripts/ca
 import { encrypt } from '../scripts/encrypt.mjs';
 import { fhe, pub, read, w } from '../scripts/lib-testnet.mjs';
 import { files, headersFor } from './pages.mjs';
+import { openGuesses } from './guess.mjs';
 import { LIMITS, openTables, Problem } from './tables.mjs';
 
 const PORT = Number(process.env.PORT ?? 4173);
@@ -80,11 +81,21 @@ function peek(table, role, handle) {
   return undefined;
 }
 
+const dir = process.env.DATA_DIR ? pathToFileURL(process.env.DATA_DIR + '/') : new URL('./data/', import.meta.url);
+const guesses = openGuesses({
+  dir,
+  // Online, the answers come from the host's secret settings instead of a file.
+  answers: process.env.GUESS_ANSWERS
+    ? JSON.parse(Buffer.from(process.env.GUESS_ANSWERS, 'base64'))
+    : read('../.secrets/guess-answers.json'),
+});
 const tables = openTables({
-  dir: process.env.DATA_DIR ? pathToFileURL(process.env.DATA_DIR + '/') : new URL('./data/', import.meta.url),
+  dir,
   version: createHash('sha256').update(bytecode).digest('hex').slice(0, 16),
   make: (stock) => makeCanteen(run, stock),
-  canAfford: async () => (await pub.getBalance({ address: w.sponsor.account.address })) > 20_000_000_000_000_000n,
+  canAfford: async () =>
+    (await pub.getBalance({ address: w.sponsor.account.address })) >
+    BigInt(process.env.LOWEST_BALANCE ?? 20_000_000_000_000_000n),
   // Sign the read permits early, so a visitor's first payment isn't slower than the rest.
   ready: (table) => {
     for (const r of ['cashierA', 'sponsor', ...Object.keys(STUDENTS)])
@@ -198,6 +209,7 @@ const looking = {
     };
     return {
       name: STUDENTS[role].name,
+      limit: table.limits ? STUDENTS[role].limit : null,
       own: read1(balances[role][0]),
       aid: read1(balances[role][1]),
       orders: orders
@@ -394,6 +406,12 @@ createServer(async (req, res) => {
     const hidden = /^[\w-]{32}$/.exec(req.headers['x-canteen'] ?? '')?.[0];
     const id = hidden ?? /(?:^|; )canteen=([\w-]{32})(?:;|$)/.exec(req.headers.cookie ?? '')?.[1] ?? '';
 
+    if (path === '/api/guess') {
+      const cookie = req.headers.cookie;
+      if (req.method === 'GET') return reply(200, { done: guesses.done(cookie) });
+      const { cookie: next, ...result } = guesses.guess(await bodyOf(req), cookie, ip);
+      return reply(200, result, { 'set-cookie': next + (HOST ? '; Secure' : '') });
+    }
     if (req.method === 'GET' && path === '/api/ip') return reply(200, { address: ip });
     if (req.method === 'GET' && Object.hasOwn(looking, path))
       return reply(200, await looking[path](tables.look(id), url.searchParams));

@@ -17,8 +17,8 @@ const addr = (r) => w[r].account.address;
 
 export const REFUND_WINDOW = 120;
 export const STUDENTS = {
-  student1: { name: 'Maya', address: addr('student1'), own: 30, aid: 0 },
-  student2: { name: 'Leo', address: addr('student2'), own: 22, aid: 8 },
+  student1: { name: 'Maya', address: addr('student1'), own: 30, aid: 0, limit: 5 },
+  student2: { name: 'Leo', address: addr('student2'), own: 22, aid: 8, limit: 8 },
 };
 export const GUEST = { own: 40, aid: 8 }; // a visitor who joins with their own wallet
 const FUND = 200;
@@ -108,7 +108,10 @@ export async function makeCanteen(run, stock) {
   for (const [i, [r]] of people.entries()) {
     await send('sponsor', address, 'enroll', [addr(r), aid.encryptedValues[i], aid.inputProof]);
     await send(r, HIDDEN, 'confidentialTransferAndCall', [address, ...stock.deposits[r], '0x'], token);
+    // The student's secret limit on aid per lunch, so the sponsor can't work out the split from public prices.
+    const limit = await encrypt([$(STUDENTS[r].limit)], address, addr(r));
+    await send(r, address, 'setAidLimit', [limit.encryptedValues[0], limit.inputProof]);
   }
   // The last hidden amount is kept for a visitor's own wallet, so joining is quick.
-  return { address, seat: [aid.encryptedValues[people.length], aid.inputProof] };
+  return { address, limits: true, seat: [aid.encryptedValues[people.length], aid.inputProof] };
 }

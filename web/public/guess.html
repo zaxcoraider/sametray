@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Who had help? Try to tell from the public record</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/guess.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <h1>SameTray</h1>
+      <p>Refunds that don't show who had help paying.</p>
+      <nav aria-label="Screens">
+        <a href="/">Canteen</a><a href="/sponsor">Sponsor</a><a href="/proof">Proof</a
+        ><a href="/guess" aria-current="page">Guess</a>
+      </nav>
+    </header>
+
+    <main class="tray">
+      <section class="well till" aria-labelledby="ask">
+        <div class="well-head">
+          <h2 id="ask">One of these students had help paying for lunch. Which one?</h2>
+        </div>
+        <p class="hint">
+          Both bought the same lunch and got the same refund. One paid with meal aid. This is what the public can see.
+        </p>
+        <div id="pair" class="pair"></div>
+        <p id="result" class="note verdict" role="status"></p>
+        <div id="after" class="after" hidden>
+          <p id="totals"></p>
+          <p id="locked"></p>
+          <div class="after-links">
+            <button id="next" class="main" type="button">Try another pair</button>
+            <a href="/">See how a refund works</a>
+          </div>
+        </div>
+        <details id="entries">
+          <summary>Look closer: every public entry</summary>
+          <p id="entries-note" class="hint">Reading the network…</p>
+          <div id="raw"></div>
+        </details>
+      </section>
+
+      <section class="well phone" aria-labelledby="fair-title">
+        <div class="well-head"><h2 id="fair-title">Is this fair?</h2></div>
+        <ul class="limits">
+          <li>
+            <strong>The answer can't change.</strong> We flipped a coin for each pair and published a locked copy of
+            every answer before the lunches happened. After you guess, your browser checks it.
+          </li>
+          <li>
+            <strong>You do trust us on one thing.</strong> The amounts are hidden from you, so you take our word that
+            the locked answer is true.
+          </li>
+          <li>
+            <strong>It isn't a security test.</strong> People guessing about half right shows that nothing obvious gives
+            it away. An expert could look deeper. The <a href="/proof">Proof page</a> compares every record.
+          </li>
+          <li>
+            <strong>What we keep.</strong> Two totals: guesses, and how many were right. Your browser remembers which
+            pairs you've done.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>
+        The students, café and money are pretend. The payments and refunds are real transactions on BNB Smart Chain
+        Testnet. <a id="lock" target="_blank" rel="noopener">See the locked answers</a>
+      </p>
+    </footer>
+  </body>
+</html>

@@ -203,7 +203,8 @@ function drawWallet() {
     contract = last.till?.address;
   const joined = mine && guest?.joined && own?.account() === guest.address;
   $('whose').textContent = !mine
-    ? `${students[phone]} is pretend, so our server holds this key and could open these receipts.`
+    ? `${students[phone]} is pretend, so our server holds this key and could open these receipts.` +
+      (s?.limit ? ` Secret limit: at most ${usd(s.limit)} of aid per lunch, so the sponsor can’t be sure either.` : '')
     : joined && s?.ready
       ? 'Your keys stay in your wallet. Private numbers are opened on this device only.'
       : '';

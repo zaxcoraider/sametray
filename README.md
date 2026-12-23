@@ -52,7 +52,7 @@ These rules are set in [`contracts/SameTray.sol`](contracts/SameTray.sol) and ch
 
 - **"My wallet" in the demo:** you join with your own wallet. Your browser hides the amounts before sending them, and opens your receipts with a permit only your wallet can sign. Our server gets your wallet address, prices, refund amounts and order numbers, all of which are public anyway. The code is [`web/wallet/index.js`](web/wallet/index.js). You still trust this site to send you that code.
 - **Vercel:** it shows the pages and passes calls on to our server, so it sees each visitor's internet address and the same details our server gets. It holds no keys.
-- **Maya and Leo:** they are pretend, so you can try the app without a wallet. Our server holds their keys and could open their receipts.
+- **Maya and Leo:** they are pretend, so you can try the app without a wallet. Our server holds their keys and could open their receipts. Each has a secret limit on aid per lunch, like a wallet student.
 - **The cashier and the sponsor:** these are also run by our server. The sponsor's key can't open a student's receipts, but the sponsor does know how much aid it gave.
 
 ### Hiding your internet address (optional)
@@ -73,6 +73,15 @@ We ran the same lunch and refund twice on BNB testnet, swapping which student ha
 - Fees matched too, after removing two small effects that don't depend on the student: random encrypted bytes, and the payment's position in its block.
 
 The [proof page](https://sametray.vercel.app/proof) repeats the normal and swapped comparison in your own browser, step by step, reading straight from public BNB servers. The code is [`web/public/check.js`](web/public/check.js).
+
+### Who had help?
+
+The [guess page](https://sametray.vercel.app/guess) shows two students with the same lunch and refund, and asks which one had aid. If the public record gives nothing obvious away, people should be right about half the time.
+
+- A coin flip picked who had aid in each of the six pairs. We published a hash of every answer [on the network](https://testnet.bscscan.com/tx/0x94619be1cae98162153b23b03958f85a70215d265d409a923c7e96879de49208) before the lunches happened, and your browser checks it after you guess.
+- We keep two totals: guesses, and how many were right.
+- You take our word that the locked answer is true, because the amounts are hidden from you too. People guessing isn't a security test either.
+- The recordings are in [`results/guess.json`](results/guess.json), made by `scripts/record-guess.mjs`. `scripts/check-guess.mjs` found no public record or fee that follows the aid. Only the order numbers differ.
 
 | Run     | Contract on BNB Smart Chain Testnet                                                                                            |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------ |

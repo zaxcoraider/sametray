@@ -7,11 +7,11 @@ npm run build:web
 IP=$1
 HOST=${IP//./-}.sslip.io
 SSH="ssh -i .secrets/sametray_ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10"
-rsync -azR -e "$SSH" package.json package-lock.json web/server.mjs web/pages.mjs web/tables.mjs web/public \
-  scripts/canteen.mjs scripts/encrypt.mjs scripts/encrypt-worker.mjs scripts/lib-testnet.mjs results/testnet-token.json results/v1-artifact.json \
+rsync -azR -e "$SSH" package.json package-lock.json web/server.mjs web/pages.mjs web/tables.mjs web/guess.mjs web/public \
+  scripts/canteen.mjs scripts/encrypt.mjs scripts/encrypt-worker.mjs scripts/lib-testnet.mjs results/testnet-token.json results/guess.json results/v1-artifact.json \
   artifacts/contracts/SameTray.sol/SameTray.json "ubuntu@$IP:/opt/sametray/"
 # Only the four pretend accounts the app uses. The keys go straight to a file only root can read.
-node -e 'const k=require("./.secrets/wallets.json");process.stdout.write("TEST_WALLETS="+JSON.stringify(Object.fromEntries(["sponsor","cashierA","student1","student2"].map(r=>[r,{key:k[r].key}])))+"\nPUBLIC_HOST=" + process.argv[1] + "\nDATA_DIR=/var/lib/sametray\nFRONT_HOST=sametray.vercel.app\nFRONT_SECRET=" + require("fs").readFileSync(".secrets/front_secret","utf8").trim() + "\n")' "$HOST" |
+node -e 'const k=require("./.secrets/wallets.json");process.stdout.write("TEST_WALLETS="+JSON.stringify(Object.fromEntries(["sponsor","cashierA","student1","student2"].map(r=>[r,{key:k[r].key}])))+"\nPUBLIC_HOST=" + process.argv[1] + "\nDATA_DIR=/var/lib/sametray\nFRONT_HOST=sametray.vercel.app\nFRONT_SECRET=" + require("fs").readFileSync(".secrets/front_secret","utf8").trim() + "\nGUESS_ANSWERS=" + require("fs").readFileSync(".secrets/guess-answers.json").toString("base64") + "\n")' "$HOST" |
   $SSH "ubuntu@$IP" 'sudo install -m 600 /dev/stdin /etc/sametray.env'
 $SSH "ubuntu@$IP" "HOST=$HOST bash -s" <<'REMOTE'
 set -euo pipefail
