@@ -356,6 +356,7 @@ function hideOffer(button, go, say) {
         hiding = await nym.hideAddress(say);
       } catch (e) {
         console.error(e);
+        if (e.ours) throw e;
         throw new Error('Nym did not connect. Refresh the page to try again or to carry on without it.');
       }
       for (const k of Object.keys(last)) delete last[k];
@@ -369,7 +370,7 @@ function hideOffer(button, go, say) {
     el('p', {
       className: 'hint',
       textContent:
-        'Optional and much slower: a whole lunch can take about 4 minutes. Uses the Nym network and starts a new canteen. It doesn’t cover a wallet app, or the page you already loaded.',
+        'Optional and much slower: a whole lunch can take 4 to 5 minutes. Uses the Nym network and starts a new canteen. It doesn’t cover a wallet app, or the page you already loaded.',
     }),
   );
 }

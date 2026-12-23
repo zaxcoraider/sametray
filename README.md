@@ -64,7 +64,7 @@ Before connecting a wallet, a visitor can press "Hide my internet address first"
 - **See for yourself:** the page lists every service it called, and how many calls used Nym, went direct, were blocked or failed.
 - **Payments too:** with a test wallet made on the page, signed payments go through Nym like everything else. With Nym on, that wallet is always new and is never saved, so it can't be linked to an earlier visit.
 - **Not covered:** a wallet app sends payments through its own servers, which see the real address. The page itself and Zama's public key files load before Nym starts.
-- **Full protection, slower:** Nym's cover traffic and random delays stay on, which makes it harder to match people by timing. A whole lunch took about 4 minutes in our first test, instead of about 1.
+- **Full protection, slower:** Nym's cover traffic and random delays stay on, which makes it harder to match people by timing. A whole lunch takes about 4 to 5 minutes instead of about 1.
 - Exits are shared, so this doesn't give each student their own address.
 
 ## How we tested the privacy

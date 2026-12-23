@@ -21,6 +21,16 @@ const count = (host, how, ms) => {
 /** Every service this page has called since the switch was turned on. */
 export const report = () => [...seen].map(([host, h]) => ({ host, ...h }));
 
+// Encrypted amounts are big, and Nym sends at a steady pace, so one takes about 15 seconds. Two at once slow each
+// other down, and a call we give up on keeps going inside Nym. So big ones wait their turn and get plenty of time.
+const BIG = 10_000; // bytes
+let line = Promise.resolve();
+const inTurn = (job) => {
+  const mine = line.then(job);
+  line = mine.catch(() => {});
+  return mine;
+};
+
 async function routed(input, init = {}) {
   if (typeof input !== 'string' && !(input instanceof URL)) throw new TypeError('This call cannot go through Nym.');
   const url = new URL(input, location.href);
@@ -36,12 +46,16 @@ async function routed(input, init = {}) {
   // Requests sometimes get lost on the way, so each try has a time limit. Orders and refunds are never
   // repeated, because the first one may have arrived. Everything else is harmless to ask twice.
   const once = ours && (init.method ?? 'GET') !== 'GET' && url.pathname !== '/api/join';
-  for (let left = once ? 1 : 3; ; left--) {
-    const start = performance.now();
+  const big = (init.body?.length ?? init.body?.byteLength ?? 0) > BIG;
+  const limit = big ? 90_000 : once ? 60_000 : seen.get(url.host)?.nym ? 20_000 : 35_000;
+  for (let left = once ? 1 : big ? 2 : 3; ; left--) {
+    let start = performance.now();
     try {
-      const r = await within(once ? 60_000 : seen.get(url.host)?.nym ? 20_000 : 35_000, () =>
-        mixFetch(url.href, { ...init, headers }),
-      );
+      const go = () => {
+        start = performance.now();
+        return within(limit, () => mixFetch(url.href, { ...init, headers }));
+      };
+      const r = await (big ? inTurn(go) : go());
       count(url.host, 'nym', performance.now() - start);
       return r;
     } catch (e) {
@@ -125,7 +139,7 @@ async function turnOn(say) {
     body: '{"private":true}',
   });
   const answer = await fresh.json();
-  if (!fresh.ok) throw new Error(answer.error);
+  if (!fresh.ok) throw Object.assign(new Error(answer.error), { ours: true }); // Nym worked, our server said no
   canteen = answer.canteen;
   const after = (await window.fetch('/api/ip').then((r) => r.json())).address;
   // The first call to each service is the slow one, so make it now.
