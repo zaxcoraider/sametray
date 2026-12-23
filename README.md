@@ -96,8 +96,13 @@ All transaction hashes are in [`results/testnet-token.json`](results/testnet-tok
 - **It isn't anonymous.** Wallet addresses, prices, refund amounts and times are public.
 - **The sponsor knows who it gave aid to.** It might work out whether the aid was used, unless the student sets a secret limit.
 - **Moving money in and out is visible.** Turning normal money into hidden money, or back, shows that amount. To avoid giving anything away, every student should hide the same amount. A student who needs aid may not have that much.
+- **The token's owner may see deposits.** It can appoint observers who decrypt every balance and transfer of the token, but not how a lunch or refund was split.
 - **Habits could give clues.** We tested two students once. What someone buys over many days might reveal more, and no outside expert has attacked this.
 - **The sponsor has to be careful.** It must include every student each time it gives aid. Giving it only to those who need it would reveal them.
+
+## What comes next
+
+[`docs/production.md`](docs/production.md) covers what must happen before real money: the gaps we found in our own contract, measured size and cost, who can still see what, and when we would stop.
 
 ## Run the tests
 
@@ -134,6 +139,7 @@ The first canteen takes a minute or more to set up.
 | `test/`      | Local tests                                                           |
 | `web/`       | The server, and the canteen, sponsor and proof screens                |
 | `scripts/`   | Canteen setup, testnet experiments and deployment                     |
+| `docs/`      | The plan for getting from testnet to real money                       |
 | `results/`   | Saved testnet runs. Files marked `v1` or `v2` are from older versions |
 
 ## License
