@@ -1,0 +1,201 @@
+{
+  "at": "2026-12-23T06:02:17.030Z",
+  "table": [
+    {
+      "s": "both",
+      "k": "grantAid",
+      "records": 23,
+      "differ": 0,
+      "controlDiffer": 0,
+      "charged": "710356 / 710392 / 710392",
+      "clean": "703828 / 703828 / 703828"
+    },
+    {
+      "s": "student1",
+      "k": "enroll",
+      "records": 14,
+      "differ": 0,
+      "controlDiffer": 0,
+      "charged": "570450 / 570450 / 570450",
+      "clean": "565670 / 565670 / 565670"
+    },
+    {
+      "s": "student1",
+      "k": "deposit",
+      "records": 38,
+      "differ": 0,
+      "controlDiffer": 0,
+      "charged": "1002676 / 1002724 / 1002736",
+      "clean": "997676 / 997676 / 997676"
+    },
+    {
+      "s": "student1",
+      "k": "setAidLimit",
+      "records": 5,
+      "differ": 0,
+      "controlDiffer": 0,
+      "charged": "311348 / 311372 / 311372",
+      "clean": "306960 / 306960 / 306960"
+    },
+    {
+      "s": "student1",
+      "k": "pay",
+      "records": 23,
+      "differ": 0,
+      "controlDiffer": 0,
+      "charged": "655535 / 655535 / 655535",
+      "clean": "655331 / 655331 / 655331"
+    },
+    {
+      "s": "student1",
+      "k": "refund",
+      "records": 19,
+      "differ": 0,
+      "controlDiffer": 0,
+      "charged": "486311 / 486311 / 486311",
+      "clean": "485943 / 485943 / 485943"
+    },
+    {
+      "s": "student1",
+      "k": "settle",
+      "records": 19,
+      "differ": 0,
+      "controlDiffer": 0,
+      "charged": "446398 / 446398 / 446398",
+      "clean": "446206 / 446206 / 446206"
+    },
+    {
+      "s": "student2",
+      "k": "enroll",
+      "records": 14,
+      "differ": 0,
+      "controlDiffer": 0,
+      "charged": "570438 / 570438 / 570450",
+      "clean": "565670 / 565670 / 565670"
+    },
+    {
+      "s": "student2",
+      "k": "deposit",
+      "records": 38,
+      "differ": 0,
+      "controlDiffer": 0,
+      "charged": "1002700 / 1002700 / 1002736",
+      "clean": "997676 / 997676 / 997676"
+    },
+    {
+      "s": "student2",
+      "k": "setAidLimit",
+      "records": 5,
+      "differ": 0,
+      "controlDiffer": 0,
+      "charged": "311372 / 311372 / 311360",
+      "clean": "306960 / 306960 / 306960"
+    },
+    {
+      "s": "student2",
+      "k": "pay",
+      "records": 23,
+      "differ": 0,
+      "controlDiffer": 0,
+      "charged": "655535 / 655535 / 655535",
+      "clean": "655331 / 655331 / 655331"
+    },
+    {
+      "s": "student2",
+      "k": "refund",
+      "records": 19,
+      "differ": 0,
+      "controlDiffer": 0,
+      "charged": "486311 / 486311 / 486311",
+      "clean": "485943 / 485943 / 485943"
+    },
+    {
+      "s": "student2",
+      "k": "settle",
+      "records": 19,
+      "differ": 0,
+      "controlDiffer": 0,
+      "charged": "446398 / 446398 / 446398",
+      "clean": "446206 / 446206 / 446206"
+    }
+  ],
+  "money": {
+    "s1 personal (5)": 5,
+    "s1 aid (0)": 0,
+    "s2 personal (2)": 2,
+    "s2 aid (3)": 3,
+    "cafe wallet (+30 this run)": 30
+  },
+  "normal": {
+    "address": "0x81fda7ecd451f4f34a4916acfdbd564a6e26a27e",
+    "txs": {
+      "both": {
+        "grantAid": "0x88c3abe5b488caf67d2a0bc9d13148a1096c9c710b4c014c64106e91d3f4c971"
+      },
+      "student1": {
+        "enroll": "0x61293cee2d946e49b9ab073f411292a66ca6c5748d655ab2ca07757301d90153",
+        "deposit": "0x4ff125d65456ba9abdbe5fbc45487647690c3bba9224cc2f400d6848322861e5",
+        "setAidLimit": "0x84eac1b6531b6afd1a3364ec2d544bfd92a378425a93242e6aba7e2ed366a5e0",
+        "pay": "0xfa7c105e3b743ce018c254c2e5ee91c8a6017be3ef86318477393f39724f3cf5",
+        "refund": "0xd3712896f265e087118a518b04d7e4418e4469ea3f84bee957117a3845898cca",
+        "settle": "0x66cfc1124a401b391d7ee8c5375b08729b8c466c9c4b843c95b113d031a24be6"
+      },
+      "student2": {
+        "enroll": "0x4f7ab3319db661e9737392d367488153961a185ba92392bbed425c1319b89c9b",
+        "deposit": "0x86925709c0ce7768414c53f26c827024242eb2f67ddbef6e37702358337f25c0",
+        "setAidLimit": "0x20e7924e1dc831ff187e624ed36cbc67d3c499903360986fe8aa16f4fdcd0b1f",
+        "pay": "0xc451b1ac12da91165d945178f0645aaf72c026e0bf02380692088a0eb0a48e3f",
+        "refund": "0xf084c5a70b9849bc17f9cf6cf562745b722e3e116add444cb4bcdbbadea1d085",
+        "settle": "0x3fcc591f723b2b14cf99ad203d470c5a735f98dbd110e67bd3c1c2663920b47b"
+      }
+    }
+  },
+  "swapped": {
+    "address": "0x3edc9139ae55456efc9c742c91b060d7566a66f5",
+    "txs": {
+      "both": {
+        "grantAid": "0x75aa8e7de898e0aa4b3f8a25512fc4bb36362589566e2bcbcabcf0b98e6fecc5"
+      },
+      "student1": {
+        "enroll": "0x42651554726e87b029132caa202799ae55099e459960cd6d695194f8d397e662",
+        "deposit": "0x4a8888283cf58925d6ed3203ab1cd3d88bb03f28b2526b07546ea9c92f6cd7d1",
+        "setAidLimit": "0x85ce42625ec70e9d0f556a50ebe8f0278edccea72b2841beb5225bfd7f70a99a",
+        "pay": "0x6f982042ba0b40078d73d9330853e709901d3049756d9fa916da94ee96c499df",
+        "refund": "0x2399aaf68c63b09feff6d4e5d9a4f2bf5607ccee6076d6528ae4fd4834a0b886",
+        "settle": "0x0d68fe4dc8182934b40a76a5106ce95275a3160a93268eba26af91a38f3e1236"
+      },
+      "student2": {
+        "enroll": "0x8208ebe0993237a89f3931976e4a2a5c26df4d4273e33c13108506a1a102d712",
+        "deposit": "0x36d6d579f0447f6996718ec94f59242cb92a23ec3bf29da0759fbbb3177b0938",
+        "setAidLimit": "0xb07ebdde3e51d8a01908af6d7b30f2fdcb3f7b1382a8c1e0fb0ec7f0734ea0e2",
+        "pay": "0xf50f34034a946e9ba9ddfd10d1c96a707fa6134ca00e6b1d9e839b9a8ba5a76f",
+        "refund": "0x13f22df7896ddb38fcea6b8da961f24b386ffec7d596522cd3b9b95b1ee1a08f",
+        "settle": "0xa6eff94464fd54f29c94c3c0ec0f5e6c7830ddb74db8de91bc7331ede65f0bcd"
+      }
+    }
+  },
+  "control": {
+    "address": "0x9db2c1fd54f50cb59f4b6c4ca2eb8b1c94e45cdb",
+    "txs": {
+      "both": {
+        "grantAid": "0x1e178b576ed46eb07cbbb14b2e19c7a214301c2b765b95a3e46d09c939143dcb"
+      },
+      "student1": {
+        "enroll": "0x956d619844a2056bfb54e596b9b36af09b7f02d0257d3f6249ba80a41623b663",
+        "deposit": "0x4c7ba41970dc5ae66b7b4236e5f55ddd813da2a9fa7b2a699da8bb62a238e159",
+        "setAidLimit": "0xc5e698cc6380d127c3b4dfa14894c87a21a305ce93356527350d5e2cb7790cd3",
+        "pay": "0x7e00cf0942ebc03bb13a432a938f91b6d0cad576c065e1fa5d5ec5509cf98764",
+        "refund": "0x2e9f3e319392b8c85be085ca07b18b0ee8c21118febb19a2f503c806b582a10b",
+        "settle": "0x1fb8496d9150c9fff84c9edb32e02a28893b2f59b4badace47989d7dc89f5950"
+      },
+      "student2": {
+        "enroll": "0x008ba792ba0c360b87cb6662c6514370e48ab54609fe4afb8cf6ba0a38715312",
+        "deposit": "0xbbb65a1a08a7ce90ee0f8f68b1f2f9d23f043bbd49566d4e635c024cbea8c183",
+        "setAidLimit": "0x447be63ec959e20964178f995a98532f3314cd9d80badf17976af3b8115c40ff",
+        "pay": "0xd143bd9c0f853ea0f06d214a4b39fb34740e63659b5f383b52c1c8d7621c054e",
+        "refund": "0x4748ade7618568220ee9a83f6781d478f840e5b73d2d79e6a5bcbdc442e9ff49",
+        "settle": "0x7419388d69bc848f6cc21f7c293a304a253177fd6d74e9a0223d78b4af25982a"
+      }
+    }
+  }
+}

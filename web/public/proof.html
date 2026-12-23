@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SameTray proof: check the privacy yourself</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/proof.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <h1>SameTray</h1>
+      <p>Check for yourself that the public record doesn't show who had meal aid.</p>
+      <nav aria-label="Screens">
+        <a href="/">Canteen</a><a href="/sponsor">Sponsor</a><a href="/proof" aria-current="page">Proof</a>
+      </nav>
+    </header>
+
+    <main class="tray">
+      <section class="well till" aria-labelledby="check-title">
+        <div class="well-head">
+          <h2 id="check-title">Same student, with and without aid</h2>
+        </div>
+        <p class="hint">
+          We ran the same $10 lunch and $5 refund twice for each student: once paid with only their own money, once with
+          $8 of aid. Your browser is now reading both runs from BNB's test network and comparing them.
+        </p>
+        <div class="proof-bar">
+          <div id="who" class="choices" role="group" aria-label="Which student"></div>
+          <button id="again" class="main" type="button">Check again</button>
+        </div>
+        <p id="result" class="note verdict" role="status">Reading the network…</p>
+        <div id="steps" class="orders"></div>
+      </section>
+
+      <section class="well phone" aria-labelledby="limits-title">
+        <div class="well-head"><h2 id="limits-title">What this doesn't prove</h2></div>
+        <ul class="limits">
+          <li>
+            <strong>Which run had aid.</strong> The amounts are hidden from you too, so you're taking our word for that
+            part. In the canteen you can pay as each student and see their private receipt.
+          </li>
+          <li>
+            <strong>That nobody could ever work it out.</strong> This is one test with two students. No outside expert
+            has checked it, and buying habits over many days could give clues.
+          </li>
+          <li>
+            <strong>That everything is hidden.</strong> Wallet addresses, order prices, refund amounts and times are
+            public.
+          </li>
+          <li>
+            <strong>That the sponsor doesn't know.</strong> The sponsor knows who it gave aid to. From that and the
+            public prices, it can work out if the aid was used, unless the student sets a secret limit on aid per lunch.
+          </li>
+          <li>
+            <strong>Moving money in and out.</strong> Turning normal money into hidden money, or back, shows that amount
+            publicly.
+          </li>
+        </ul>
+        <h2 class="how">How the check works</h2>
+        <p class="hint">
+          It lines up every public entry from both runs. Prices and other plain numbers must match exactly. Hidden
+          amounts are scrambled differently each time, so the check looks at where each one is used instead.
+        </p>
+        <p class="hint">
+          Fees must match too, after removing two small effects that don't depend on the student: random scrambled data,
+          and the payment's place in its block. <a href="/check.js" target="_blank" rel="noopener">Read the code</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>
+        The students, café and money are pretend. The transactions are real ones on BNB Smart Chain Testnet, made on
+        <span id="when">…</span>. Public records: <a id="run-a" target="_blank" rel="noopener">first run</a>,
+        <a id="run-b" target="_blank" rel="noopener">second run</a>
+      </p>
+    </footer>
+  </body>
+</html>

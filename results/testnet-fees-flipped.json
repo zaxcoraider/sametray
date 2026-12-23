@@ -1,0 +1,468 @@
+{
+  "at": "2026-12-22T11:00:08.424Z",
+  "address": "0x3b64c92a2e8a57fed3f342c1baa49e46e6d3088c",
+  "N": 8,
+  "flip": true,
+  "res": {
+    "pay": {
+      "personalOnly": [
+        620286,
+        620286,
+        620290,
+        620290,
+        620290,
+        620290,
+        620290,
+        620290
+      ],
+      "aidOnly": [
+        620286,
+        620286,
+        620290,
+        620290,
+        620290,
+        620290,
+        620290,
+        620290
+      ],
+      "sameRecords": true
+    },
+    "refund1": {
+      "personalOnly": [
+        474289,
+        474289,
+        474289,
+        474293,
+        474293,
+        474293,
+        474293,
+        474293
+      ],
+      "aidOnly": [
+        474289,
+        474289,
+        474289,
+        474293,
+        474293,
+        474293,
+        474293,
+        474293
+      ],
+      "sameRecords": true
+    },
+    "refund2": {
+      "personalOnly": [
+        474289,
+        474289,
+        474289,
+        474289,
+        474293,
+        474293,
+        474293,
+        474293
+      ],
+      "aidOnly": [
+        474289,
+        474289,
+        474293,
+        474293,
+        474293,
+        474293,
+        474293,
+        474293
+      ],
+      "sameRecords": true
+    }
+  },
+  "wait": {
+    "minedMs": 921,
+    "cashierSeesPaidMs": 14458,
+    "paid": true
+  },
+  "raw": [
+    {
+      "k": "pay",
+      "who": "student2",
+      "gas": 620286,
+      "block": 149948302,
+      "index": 2,
+      "hash": "0xb2e7717b16a21aa1e6d7d0911fabe037a1a8c583487bd645b2a74ea66031a070"
+    },
+    {
+      "k": "pay",
+      "who": "student1",
+      "gas": 620290,
+      "block": 149948303,
+      "index": 0,
+      "hash": "0x15e8619606b8fcb1c1b080fab9291ec65e2872ab3ba6d46721e8dd4bec1e83db"
+    },
+    {
+      "k": "pay",
+      "who": "student2",
+      "gas": 620290,
+      "block": 149948305,
+      "index": 0,
+      "hash": "0x80c6614cf76e6c7501a90c3aeae40de8452877ed686d3df7dda785f24494960a"
+    },
+    {
+      "k": "pay",
+      "who": "student1",
+      "gas": 620290,
+      "block": 149948306,
+      "index": 1,
+      "hash": "0xda98a77b9ef084dc6ce42eebed81d835e373ae8344dca6fbd0bdb8425ec042e1"
+    },
+    {
+      "k": "pay",
+      "who": "student2",
+      "gas": 620290,
+      "block": 149948309,
+      "index": 0,
+      "hash": "0x418e80537318fc49530d965f713420017e215e14ceba6fb95a887cae9add9162"
+    },
+    {
+      "k": "pay",
+      "who": "student1",
+      "gas": 620286,
+      "block": 149948309,
+      "index": 1,
+      "hash": "0x8e5e187807d7f60ee66aa417232cb4b504332ec89d8e40bfd5b044a5b66c76b9"
+    },
+    {
+      "k": "pay",
+      "who": "student2",
+      "gas": 620290,
+      "block": 149948311,
+      "index": 0,
+      "hash": "0x8da1af6f668c14481bc89216e4dad3e7cd09c22a8334ece814a6bd5924b1aae9"
+    },
+    {
+      "k": "pay",
+      "who": "student1",
+      "gas": 620290,
+      "block": 149948312,
+      "index": 0,
+      "hash": "0x9e2e318714fa68a2db8d67c723721ed77836005615cb6dde4863cf86d36ff6aa"
+    },
+    {
+      "k": "pay",
+      "who": "student2",
+      "gas": 620290,
+      "block": 149948315,
+      "index": 0,
+      "hash": "0x78e6d7f967005f218dc7530c8b8b51fb428f5db9770187c89660b02ccba04284"
+    },
+    {
+      "k": "pay",
+      "who": "student1",
+      "gas": 620290,
+      "block": 149948316,
+      "index": 0,
+      "hash": "0x52c7f6631bcaa0fceb298c471b11c6471eec210c0749419fcfab32f7845c6475"
+    },
+    {
+      "k": "pay",
+      "who": "student2",
+      "gas": 620290,
+      "block": 149948318,
+      "index": 2,
+      "hash": "0xdb31a596ab7d73e0f9b4d68b30d487be4d24d49ecb4853d196a3a3730b9faac7"
+    },
+    {
+      "k": "pay",
+      "who": "student1",
+      "gas": 620290,
+      "block": 149948319,
+      "index": 0,
+      "hash": "0x1d4c32f82263c8ba3ff7439f900882d19b0d9344b9b84a3e618ec1f1aece8700"
+    },
+    {
+      "k": "pay",
+      "who": "student2",
+      "gas": 620286,
+      "block": 149948322,
+      "index": 2,
+      "hash": "0x0476ae110fc9f067203d10b53a07ec285b2019ed0ea7c7743200156d35361c2d"
+    },
+    {
+      "k": "pay",
+      "who": "student1",
+      "gas": 620290,
+      "block": 149948322,
+      "index": 1,
+      "hash": "0xe39ce9368651ed5c28506d355bdf0a7ead5de0424abd701156378d8cd157af5d"
+    },
+    {
+      "k": "pay",
+      "who": "student2",
+      "gas": 620290,
+      "block": 149948325,
+      "index": 0,
+      "hash": "0x2a2f408227e3c94e3d725411e80e47bd6b899044ecd7592452a760eb082379e3"
+    },
+    {
+      "k": "pay",
+      "who": "student1",
+      "gas": 620286,
+      "block": 149948325,
+      "index": 4,
+      "hash": "0x6fe8620fc6919533147a1114719e478e584c14673da406219b2c0613143d2246"
+    },
+    {
+      "k": "refund1",
+      "who": "student2",
+      "gas": 474289,
+      "block": 149948328,
+      "index": 2,
+      "hash": "0x7f87f197733221cbadf8833d4a04effb0925bd237a3fcc9cc7d64ba9ff0e396c"
+    },
+    {
+      "k": "refund1",
+      "who": "student1",
+      "gas": 474293,
+      "block": 149948329,
+      "index": 0,
+      "hash": "0xc40491ff7dd3a619e31bc23001f26161b3287deebeb5106b34afd94833b943f4"
+    },
+    {
+      "k": "refund1",
+      "who": "student2",
+      "gas": 474293,
+      "block": 149948330,
+      "index": 0,
+      "hash": "0x2cea5bc4283bba35cead4dec625d3c82a7d93630548e8faf2325186b6dd29047"
+    },
+    {
+      "k": "refund1",
+      "who": "student1",
+      "gas": 474289,
+      "block": 149948330,
+      "index": 2,
+      "hash": "0x8d61ce3fe9bec79886f8e4b475e33f28a922e1167182f63a9d5aa6fd45b73e64"
+    },
+    {
+      "k": "refund1",
+      "who": "student2",
+      "gas": 474293,
+      "block": 149948332,
+      "index": 0,
+      "hash": "0xda726402219b684249de936b383d8380bfd69b962b4a9e757019bdc67fa098ce"
+    },
+    {
+      "k": "refund1",
+      "who": "student1",
+      "gas": 474293,
+      "block": 149948333,
+      "index": 1,
+      "hash": "0x1f485aeb266bf355c9a5c6824c333bfa9fe2269e1e0a2dcff53b6dff25f01238"
+    },
+    {
+      "k": "refund1",
+      "who": "student2",
+      "gas": 474289,
+      "block": 149948333,
+      "index": 2,
+      "hash": "0x56da33ec68680fb2610eaf0300e2161b0614f227c1a5d922b17ff1f6fea97c96"
+    },
+    {
+      "k": "refund1",
+      "who": "student1",
+      "gas": 474293,
+      "block": 149948334,
+      "index": 0,
+      "hash": "0xd544772015f91b75b4fb465695c56cc61f8520b3859552b6d3a0f3f9998d3aee"
+    },
+    {
+      "k": "refund1",
+      "who": "student2",
+      "gas": 474293,
+      "block": 149948337,
+      "index": 0,
+      "hash": "0xe8fd6174d856bef205452e5f9a004407b6f8aa608deecc99e3d25f1b35235f65"
+    },
+    {
+      "k": "refund1",
+      "who": "student1",
+      "gas": 474289,
+      "block": 149948337,
+      "index": 2,
+      "hash": "0xc6ff6740e14821f63b5d78e4752618daad40f92089bd4bdef714689cc16092fb"
+    },
+    {
+      "k": "refund1",
+      "who": "student2",
+      "gas": 474289,
+      "block": 149948337,
+      "index": 3,
+      "hash": "0x8b33bc2bca692f7b19132a19eb3fcfd07dbe3817823a67f02366a698960d9657"
+    },
+    {
+      "k": "refund1",
+      "who": "student1",
+      "gas": 474293,
+      "block": 149948338,
+      "index": 0,
+      "hash": "0xe0ff86800b48a1f8f56e95117a59190aeb8920d007cbf7accb049aa4af89efca"
+    },
+    {
+      "k": "refund1",
+      "who": "student2",
+      "gas": 474293,
+      "block": 149948341,
+      "index": 0,
+      "hash": "0x9321da5a0d72b8fbc18720cbdfae267ca9d8ac637b53d6c893b534e789a6d15a"
+    },
+    {
+      "k": "refund1",
+      "who": "student1",
+      "gas": 474289,
+      "block": 149948341,
+      "index": 1,
+      "hash": "0x81e98c6459cdbf826a387befa0a72ff00d15aa9d8d4d973f27a725f5ae55aca6"
+    },
+    {
+      "k": "refund1",
+      "who": "student2",
+      "gas": 474293,
+      "block": 149948342,
+      "index": 2,
+      "hash": "0x0bd939b9b8050510b1de9cdc3228d6fd72552a15f35065dce5ebec21f6a8fc7d"
+    },
+    {
+      "k": "refund1",
+      "who": "student1",
+      "gas": 474293,
+      "block": 149948343,
+      "index": 3,
+      "hash": "0xdb2e177103dc916c09557c7b8826c5ff1bd33695fe0800310537a708d7935c59"
+    },
+    {
+      "k": "refund2",
+      "who": "student2",
+      "gas": 474293,
+      "block": 149948352,
+      "index": 5,
+      "hash": "0xe2c6510f3f7f2d22cbbad72817640f9c56bfa3de1faad4a7dfab57fcac8e4907"
+    },
+    {
+      "k": "refund2",
+      "who": "student1",
+      "gas": 474289,
+      "block": 149948352,
+      "index": 6,
+      "hash": "0x664e54039663263a9a41619bb7ae72ff9b03e68a6ecdca43b7aba55c505ef722"
+    },
+    {
+      "k": "refund2",
+      "who": "student2",
+      "gas": 474289,
+      "block": 149948352,
+      "index": 8,
+      "hash": "0x94cb1528b304e2cef4a3764e5d15e6cbc96de25f3b8637cc0c7bae773d388503"
+    },
+    {
+      "k": "refund2",
+      "who": "student1",
+      "gas": 474289,
+      "block": 149948352,
+      "index": 9,
+      "hash": "0x9ea21b3988d631eb6f5e7053b919d372f2a84251e8ce7740265cef0dc60f73e5"
+    },
+    {
+      "k": "refund2",
+      "who": "student2",
+      "gas": 474293,
+      "block": 149948355,
+      "index": 0,
+      "hash": "0x72c33544e674f58350bd5c9c6002e3f62d30970f949c6e99e564beee69961786"
+    },
+    {
+      "k": "refund2",
+      "who": "student1",
+      "gas": 474289,
+      "block": 149948355,
+      "index": 1,
+      "hash": "0x4b7e07f6852879aefcb310f4a56522fc7346ee0334a75b61b0412900e68e454c"
+    },
+    {
+      "k": "refund2",
+      "who": "student2",
+      "gas": 474293,
+      "block": 149948356,
+      "index": 0,
+      "hash": "0x8959846a1029eecd3b226b8f6d60c2e7916a2a9f4c644b335a9a7e012c76cc5f"
+    },
+    {
+      "k": "refund2",
+      "who": "student1",
+      "gas": 474293,
+      "block": 149948357,
+      "index": 0,
+      "hash": "0x75ff94795b492662f2b7879adb00a3938026cb999702165ec811203741ff43c8"
+    },
+    {
+      "k": "refund2",
+      "who": "student2",
+      "gas": 474293,
+      "block": 149948360,
+      "index": 0,
+      "hash": "0x3b060c7851afe1666c06d18440323c3ed14b68d87876fef1b54ca4f061e1ed4d"
+    },
+    {
+      "k": "refund2",
+      "who": "student1",
+      "gas": 474293,
+      "block": 149948361,
+      "index": 1,
+      "hash": "0x081fd75e500a1d788d1f686bc4bc24c516c3882b5cbd5f29c15262296ec73e2d"
+    },
+    {
+      "k": "refund2",
+      "who": "student2",
+      "gas": 474289,
+      "block": 149948361,
+      "index": 2,
+      "hash": "0x385466829e74a90b7f6830d527a50ab42e5b501471cdd73e017e77f038dfd924"
+    },
+    {
+      "k": "refund2",
+      "who": "student1",
+      "gas": 474293,
+      "block": 149948362,
+      "index": 0,
+      "hash": "0x4898dc57f9e3b26814678da082d88caf41249dda69ebe6bdac66ede98f0ce1c0"
+    },
+    {
+      "k": "refund2",
+      "who": "student2",
+      "gas": 474293,
+      "block": 149948365,
+      "index": 0,
+      "hash": "0x472b88ddfcd5e92898b68055d3c1d30c991f02e308d8974ee17ea676044d22c2"
+    },
+    {
+      "k": "refund2",
+      "who": "student1",
+      "gas": 474289,
+      "block": 149948365,
+      "index": 1,
+      "hash": "0x00234e3cba405bed221d1943878afa247df94e6d37fc55fdb3121b3607c788cf"
+    },
+    {
+      "k": "refund2",
+      "who": "student2",
+      "gas": 474293,
+      "block": 149948366,
+      "index": 1,
+      "hash": "0x9f0d465a848ca83fe7c328da1685030a81e180f863943874c03230eaf26d4842"
+    },
+    {
+      "k": "refund2",
+      "who": "student1",
+      "gas": 474293,
+      "block": 149948367,
+      "index": 0,
+      "hash": "0x2ccbd90f88c7a0ba1195f552a2a993221e3300bc8cc3d4cf98f36eac47df9d63"
+    }
+  ]
+}

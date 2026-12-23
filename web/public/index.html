@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SameTray: refunds that keep meal aid private</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <h1>SameTray</h1>
+      <p>The cashier can fix an order without learning who had help paying for it.</p>
+      <nav aria-label="Screens">
+        <a href="/" aria-current="page">Canteen</a><a href="/sponsor">Sponsor</a><a href="/proof">Proof</a>
+      </nav>
+    </header>
+
+    <main class="tray">
+      <section class="well till" aria-labelledby="till-title">
+        <div class="well-head">
+          <h2 id="till-title">Café till</h2>
+          <p>What the cashier sees</p>
+        </div>
+        <form id="new-order" class="new-order">
+          <fieldset>
+            <legend>Who is buying?</legend>
+            <div id="buyers" class="choices"></div>
+          </fieldset>
+          <label for="price">Price</label>
+          <div class="money">
+            <span aria-hidden="true">$</span><input id="price" inputmode="decimal" value="10.00" autocomplete="off" />
+          </div>
+          <button class="main" type="submit">Create order</button>
+        </form>
+        <p id="till-note" class="note" role="status"></p>
+        <div id="till-orders" class="orders"></div>
+      </section>
+
+      <section class="well phone" aria-labelledby="phone-title">
+        <div class="well-head">
+          <h2 id="phone-title">Student phone</h2>
+          <p>Private to the student</p>
+        </div>
+        <div id="people" class="choices" role="group" aria-label="Whose phone"></div>
+        <p id="whose" class="hint"></p>
+        <div id="wallet"></div>
+        <dl id="balances" class="balances">
+          <div>
+            <dt>My money</dt>
+            <dd id="own">…</dd>
+          </div>
+          <div>
+            <dt>Meal aid</dt>
+            <dd id="aid">…</dd>
+          </div>
+        </dl>
+        <p id="phone-note" class="note" role="status"></p>
+        <div id="phone-orders" class="orders"></div>
+        <details id="report" class="report" hidden>
+          <summary>Your address is hidden. See every connection</summary>
+          <p id="report-ip" class="hint"></p>
+          <div class="raw" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th>Service</th>
+                  <th>Nym</th>
+                  <th>Direct</th>
+                  <th>Blocked</th>
+                  <th>Failed</th>
+                  <th>Usual time</th>
+                </tr>
+              </thead>
+              <tbody id="report-rows"></tbody>
+            </table>
+          </div>
+          <p class="hint">
+            Not covered: your wallet app sends payments through its own servers, which see your real address. This page
+            and Zama's public key files loaded before Nym started. Refreshing turns Nym off.
+          </p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>
+        This is a virtual canteen. The students, café and money are pretend. The payments and refunds are real
+        transactions on BNB Smart Chain Testnet.
+        <a id="contract" target="_blank" rel="noopener">See the public record</a>
+      </p>
+      <p class="mine">
+        This canteen is only for you, for up to a day. <button id="fresh" type="button">Start fresh</button>
+      </p>
+    </footer>
+  </body>
+</html>

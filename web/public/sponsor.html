@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SameTray sponsor: give meal aid privately</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/sponsor.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <h1>SameTray</h1>
+      <p>Give meal aid without showing anyone else who receives it.</p>
+      <nav aria-label="Screens">
+        <a href="/">Canteen</a><a href="/sponsor" aria-current="page">Sponsor</a><a href="/proof">Proof</a>
+      </nav>
+    </header>
+
+    <main class="tray">
+      <section class="well till" aria-labelledby="give-title">
+        <div class="well-head">
+          <h2 id="give-title">Give meal aid</h2>
+          <p>Private to the sponsor</p>
+        </div>
+        <dl class="balances fund">
+          <div>
+            <dt>Left in the aid fund</dt>
+            <dd id="fund">…</dd>
+          </div>
+        </dl>
+        <form id="give">
+          <div id="amounts" class="amounts"></div>
+          <button class="main" type="submit" disabled>Give aid</button>
+        </form>
+        <p id="give-note" class="note" role="status"></p>
+        <p class="hint">Every student gets an update, even for $0.00. That way an update doesn't show who has aid.</p>
+        <p class="hint">
+          You can't open a student's receipts or balances. But you know what you gave and prices are public, so you
+          could work out who used aid. A student can stop that by setting a secret limit from their own wallet.
+        </p>
+      </section>
+
+      <section class="well phone" aria-labelledby="rounds-title">
+        <div class="well-head">
+          <h2 id="rounds-title">Aid given</h2>
+          <p>Your list next to the public one</p>
+        </div>
+        <div id="rounds" class="orders"></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>
+        This is a virtual canteen. The students, sponsor and money are pretend. The aid updates are real transactions on
+        BNB Smart Chain Testnet. <a id="contract" target="_blank" rel="noopener">See the public record</a>
+      </p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "chainId": 97,
+  "address": "0x086f1a5eff33f35955dd34ffd46462702fc75c07",
+  "refundWindow": 120,
+  "cashier": "0xfc325447928733bD33922B62A7290C600dCE2882",
+  "students": {
+    "student1": {
+      "name": "Maya",
+      "address": "0x12629312af489A2E305Cd15b5eFBd0b02f7E4CA6"
+    },
+    "student2": {
+      "name": "Leo",
+      "address": "0xF1fCF52210fA40b93Ac608EFcC70f606836d262B"
+    }
+  }
+}

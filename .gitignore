@@ -1,0 +1,14 @@
+node_modules/
+artifacts/
+cache/
+types/
+coverage/
+.env
+.env.*
+.secrets/
+*.tsbuildinfo
+web/data/
+ignition/deployments/
+.DS_Store
+*.log
+web/public/*.bundle.js

@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-22T11:09:18.488Z",
+  "setupOnceMs": 4664,
+  "orders": [
+    {
+      "mined": 1253,
+      "afterMined": 5105,
+      "total": 6358,
+      "paid": true
+    },
+    {
+      "mined": 954,
+      "afterMined": 6329,
+      "total": 7283,
+      "paid": true
+    },
+    {
+      "mined": 1008,
+      "afterMined": 5696,
+      "total": 6704,
+      "paid": true
+    },
+    {
+      "mined": 936,
+      "afterMined": 7850,
+      "total": 8786,
+      "paid": true
+    },
+    {
+      "mined": 1081,
+      "afterMined": 7650,
+      "total": 8731,
+      "paid": true
+    },
+    {
+      "mined": 1271,
+      "afterMined": 7470,
+      "total": 8741,
+      "paid": true
+    }
+  ],
+  "oldOrderReadMs": 3611
+}
