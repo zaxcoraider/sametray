@@ -369,7 +369,7 @@ function hideOffer(button, go, say) {
     el('p', {
       className: 'hint',
       textContent:
-        'Optional and slower. Uses the Nym network and starts a new canteen. It doesn’t cover a wallet app, or the page you already loaded.',
+        'Optional and much slower: a whole lunch can take about 4 minutes. Uses the Nym network and starts a new canteen. It doesn’t cover a wallet app, or the page you already loaded.',
     }),
   );
 }

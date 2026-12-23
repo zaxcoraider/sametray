@@ -30,7 +30,7 @@ export default defineConfig({
       type: 'http',
       chainType: 'l1',
       chainId: 97,
-      url: 'https://bsc-testnet-rpc.publicnode.com',
+      url: 'https://bsc-testnet-dataseed.bnbchain.org',
     },
   },
   verify: {

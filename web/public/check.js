@@ -2,9 +2,9 @@
 // It reads two transactions from the network and compares everything an outsider can see.
 const EXECUTOR = '0x24f6bbcd97e2fe90e43cb9c32b89a9828d8ece08'; // Zama's contract that does the hidden maths
 export const NODES = [
-  // BNB Chain's own servers come first: on Dec 22 they still had full records from 6 weeks earlier.
-  'https://data-seed-prebsc-1-s1.bnbchain.org:8545',
-  'https://data-seed-prebsc-2-s1.bnbchain.org:8545',
+  // BNB Chain's own servers come first: on Dec 23 they still had every record of ours.
+  'https://bsc-testnet-dataseed.bnbchain.org',
+  'https://bsc-prebsc-dataseed.bnbchain.org',
   'https://bsc-testnet-rpc.publicnode.com', // drops records after about two weeks
 ];
 

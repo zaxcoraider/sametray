@@ -10,7 +10,7 @@ setPriority(15);
 setFhevmRuntimeConfig({});
 const client = (chain, url) => createPublicClient({ chain, transport: http(url) });
 const fhe = createFhevmClient({
-  publicClient: client(bscTestnet, process.env.BSC_TESTNET_RPC ?? 'https://bsc-testnet-rpc.publicnode.com'),
+  publicClient: client(bscTestnet, process.env.BSC_TESTNET_RPC ?? 'https://bsc-testnet-dataseed.bnbchain.org'),
   chain: fheBscTestnet,
   options: {
     keyVerification: { chain: fheSepolia, client: client(sepolia, 'https://ethereum-sepolia-rpc.publicnode.com') },

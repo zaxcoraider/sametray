@@ -6,7 +6,7 @@ import { bscTestnet, sepolia } from 'viem/chains';
 import { createFhevmClient, setFhevmRuntimeConfig } from '@fhevm/sdk/viem';
 import { bscTestnet as fheBscTestnet, sepolia as fheSepolia } from '@fhevm/sdk/chains';
 
-const RPC = process.env.BSC_TESTNET_RPC ?? 'https://bsc-testnet-rpc.publicnode.com';
+const RPC = process.env.BSC_TESTNET_RPC ?? 'https://bsc-testnet-dataseed.bnbchain.org';
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url)));
 const keys = read('../.secrets/wallets.json');
 const { abi, bytecode } = read('../results/v1-artifact.json');

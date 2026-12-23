@@ -5,7 +5,7 @@ import { privateKeyToAccount } from 'viem/accounts';
 import { bscTestnet, sepolia } from 'viem/chains';
 import { createFhevmClient, setFhevmRuntimeConfig } from '@fhevm/sdk/viem';
 import { bscTestnet as fheBscTestnet, sepolia as fheSepolia } from '@fhevm/sdk/chains';
-const RPC = process.env.BSC_TESTNET_RPC ?? 'https://bsc-testnet-rpc.publicnode.com';
+const RPC = process.env.BSC_TESTNET_RPC ?? 'https://bsc-testnet-dataseed.bnbchain.org';
 export const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url)));
 export const { abi } = read('../results/v1-artifact.json');
 // Some servers fill in a fee of zero and the network then ignores the transaction, so always set it.

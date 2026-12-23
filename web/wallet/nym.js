@@ -115,7 +115,7 @@ async function turnOn(say) {
   );
   const before = (await native('/api/ip').then((r) => r.json())).address;
   say('Connecting to Nym, about 10 seconds…');
-  await setupMixTunnel({ disableCoverTraffic: true, disablePoissonTraffic: true });
+  await setupMixTunnel(); // Nym's own settings, so its fake traffic and random timing stay on
   guard();
   lock();
   say('Opening a new canteen through Nym, about 20 seconds…');

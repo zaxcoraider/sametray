@@ -35,8 +35,8 @@ const units = (cents) => BigInt(cents) * 10_000n;
 
 const pub = createPublicClient({
   chain: bscTestnet,
-  // Publicnode first, because it works on every network. Many calls travel as one, and slow ones get time (Nym).
-  transport: fallback([...NODES].reverse().map((n) => http(n, { batch: true, timeout: 90_000 }))),
+  // BNB Chain's own servers first. Many calls travel as one, and slow ones get time (Nym).
+  transport: fallback(NODES.map((n) => http(n, { batch: true, timeout: 90_000 }))),
   pollingInterval: 800,
 });
 setFhevmRuntimeConfig({});
