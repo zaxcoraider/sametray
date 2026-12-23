@@ -91,6 +91,9 @@ const tidy = async (job) => {
   }
 };
 
+/** Loads Zama's tools and checks its keys ahead of time. Takes about 35 seconds through Nym. */
+export const warmUp = () => void fhe.ready.catch(() => {});
+
 export const connect = (chosen, onChange) =>
   tidy(async () => {
     const [a] = await chosen.request({ method: 'eth_requestAccounts' });
@@ -106,7 +109,7 @@ export const connect = (chosen, onChange) =>
     provider = chosen;
     local = undefined;
     address = a.toLowerCase();
-    fhe.ready.catch(() => {}); // start loading now, so the next steps are quicker
+    warmUp();
   });
 
 const KEY = 'sametray:test-wallet';
@@ -127,7 +130,7 @@ export function useTestWallet(fresh) {
   permits = {};
   opened = new Map();
   address = local.address.toLowerCase();
-  fhe.ready.catch(() => {}); // start loading now, so the next steps are quicker
+  warmUp();
 }
 
 // Signs on this page and sends the finished transaction through the page's own network calls.
@@ -227,13 +230,15 @@ const depositKey = (contract) => `sametray:deposited:${contract}:${address}`;
 /** Puts in a hidden part of the starting money, then sets the hidden limit. `limit` null means no limit. */
 export const setUp = (contract, cents, limit, say) =>
   tidy(async () => {
-    // Started now, so it is ready by the time the deposit is confirmed.
+    // Remembered on this device, so trying again after a problem doesn't put the money in twice.
+    const first = !localStorage.getItem(depositKey(contract));
+    const hiddenAmount = first && hide(units(cents), HIDDEN);
+    // Started now but second in line, so it is ready by the time the deposit is confirmed.
     const hiddenLimit = hide(limit === null ? NO_LIMIT : units(limit), contract);
     hiddenLimit.catch(() => {}); // reported below
-    // Remembered on this device, so trying again after a problem doesn't put the money in twice.
-    if (!localStorage.getItem(depositKey(contract))) {
+    if (first) {
       say('Hiding your amounts on this device. The first time can take 30 seconds…');
-      const amount = await hide(units(cents), HIDDEN);
+      const amount = await hiddenAmount;
       say(local ? 'Sending your deposit (1 of 2)…' : 'Confirm the deposit in your wallet (1 of 2)…');
       await send(HIDDEN, 'confidentialTransferAndCall', [contract, ...amount, '0x']);
       localStorage.setItem(depositKey(contract), '1');
@@ -269,10 +274,11 @@ export async function view(contract, orders) {
       const base = { id: orders[i].id, price: usd(price), refunded: usd(refunded) };
       if (!submittedAt) return { ...base, status: 'waiting' };
       if (!canRead(contract)) return { ...base, status: 'locked' };
+      // Start opening everything now. Waiting for `paid` first would add a whole round trip.
       const ok = peek(contract, paid);
+      const left = { own: read(ownLeft), aid: read(aidLeft) };
       if (ok === undefined) return { ...base, status: 'checking' };
       if (!ok) return { ...base, status: 'unpaid' };
-      const left = { own: read(ownLeft), aid: read(aidLeft) };
       // Before any refund, what is left is what was paid. Afterwards the till remembers where to look.
       const first = refunded ? orders[i].first : { own: ownLeft, aid: aidLeft };
       const from = first && { own: read(first.own), aid: read(first.aid) };

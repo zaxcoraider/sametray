@@ -113,8 +113,8 @@ function lock() {
 
 let turning;
 /** Connects to Nym and moves this visitor to a new canteen, opened through it. Works once per page load. */
-export const hideAddress = (say) => (turning ??= turnOn(say));
-async function turnOn(say) {
+export const hideAddress = (say, onSafe) => (turning ??= turnOn(say, onSafe));
+async function turnOn(say, onSafe) {
   say('Getting public files first…');
   const list = await native(KEYS).then((r) => r.arrayBuffer());
   saved.set(KEYS, list);
@@ -132,6 +132,7 @@ async function turnOn(say) {
   await setupMixTunnel(); // Nym's own settings, so its fake traffic and random timing stay on
   guard();
   lock();
+  onSafe(); // from here on every call goes through Nym, so slow preparation can start
   say('Opening a new canteen through Nym, about 20 seconds…');
   const fresh = await window.fetch('/api/fresh', {
     method: 'POST',

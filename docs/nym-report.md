@@ -24,17 +24,17 @@ After "Hide my internet address first" is on:
 | Zama's public key list and key files (relayer and Amazon S3), once, before Nym starts | Direct | Large public files, the same for everyone. They timed out through Nym |
 | A visitor's own wallet app, if they choose one                                        | Direct | Wallet apps use their own servers, which a web page can't control     |
 
-Calls through Nym in the three runs, leaving out the address check below: 177, 182 and 157. One call to our server got no answer in time and was repeated, also through Nym. The browser's own log, for the page and its background workers, showed no new direct connection after Nym was on.
+Calls through Nym in the three runs, leaving out the address check below: 117, 124 and 133. None failed. The browser's own log, for the page and its background workers, showed no new direct connection after Nym was on.
 
 ## 2. Address seen by an outside service
 
 We asked `https://api.ipify.org` for our address through Nym in the page, and directly from the same computer.
 
-| Run | Through Nym      | Direct                  | Different |
-| --- | ---------------- | ----------------------- | --------- |
-| 1   | `92.112.192.97`  | `203.0.113.7` (example) | Yes       |
-| 2   | `152.53.82.11`   | `203.0.113.7` (example) | Yes       |
-| 3   | `185.100.84.192` | `203.0.113.7` (example) | Yes       |
+| Run | Through Nym       | Direct                  | Different |
+| --- | ----------------- | ----------------------- | --------- |
+| 1   | `207.244.254.173` | `203.0.113.7` (example) | Yes       |
+| 2   | `129.232.173.98`  | `203.0.113.7` (example) | Yes       |
+| 3   | `57.131.13.223`   | `203.0.113.7` (example) | Yes       |
 
 The direct address is replaced with an example, because it is a real person's. Our own server saw the same three Nym addresses. We did not look these up in Nym's list of exits.
 
@@ -52,17 +52,25 @@ The direct address is replaced with an example, because it is a real person's. O
 
 Middle value of 3 runs each, in seconds, with the range in brackets. Each row is a whole user action with many calls, including the time for BNB Chain and Zama to do their work.
 
-| Action                            | Without Nym         | With Nym               |
-| --------------------------------- | ------------------- | ---------------------- |
-| Turn Nym on (once per page)       |                     | 24.9 (24.9 to 26.6)    |
-| Join the canteen                  | 6.9 (6.1 to 10.7)   | 12.6 (9.8 to 14.3)     |
-| Deposit, set limit, open receipts | 17.0 (16.7 to 17.0) | 117.2 (114.3 to 132.7) |
-| Pay, until the receipt opens      | 13.4 (11.9 to 15.2) | 50.5 (48.7 to 57.8)    |
-| Refund, until the receipt updates | 11.4 (9.9 to 11.6)  | 36.2 (26.4 to 42.5)    |
+| Action                             | Without Nym         | With Nym               |
+| ---------------------------------- | ------------------- | ---------------------- |
+| Turn Nym on (once per page)        |                     | 22.9 (16.6 to 27.2)    |
+| Join the canteen                   | 6.6 (6.1 to 7.8)    | 9.3 (8.1 to 10.3)      |
+| Deposit, set limit, open receipts  | 16.7 (16.4 to 20.5) | 64.2 (47.5 to 71.9)    |
+| Pay, until the receipt opens       | 11.9 (9.9 to 11.9)  | 34.7 (27.1 to 36.4)    |
+| Refund, until the receipt updates  | 11.7 (7.6 to 11.7)  | 23.9 (18.8 to 26.4)    |
+| Whole lunch, from opening the page | 54.1 (49.2 to 55.7) | 181.6 (153.0 to 198.7) |
 
-"Turn Nym on" includes loading Zama's key files and opening a new canteen. The runs without Nym were one at a time. The runs with Nym started 45 seconds apart and overlapped, so they may be a little slow.
+"Turn Nym on" includes loading Zama's key files and opening a new canteen. The whole lunch with Nym also includes the address and bypass checks above. Runs overlapped: they started 45 seconds apart with Nym and 25 seconds apart without.
 
-**What we learned:** each encrypted amount is a 38 KB upload that takes about 15 seconds through Nym. Our first version sent two at once and repeated them after 20 seconds. A call you give up on keeps going inside Nym, so the repeats blocked the line and 2 of 3 lunches did not finish. Now big uploads go one at a time with 90 seconds each.
+**What we learned about speed**, without weakening Nym:
+
+- **Send big uploads one at a time.** Each encrypted amount is a 38 KB upload that takes about 15 seconds through Nym. Our first version sent two at once and repeated them after 20 seconds. A call you give up on keeps going inside Nym, so the repeats blocked the line and 2 of 3 lunches did not finish.
+- **Start slow preparation as soon as Nym is on.** Zama's key checks take about 35 seconds through Nym, so they run while the visitor is joining.
+- **Open private values together,** not one after another.
+- **Stop background refreshes during a wallet step.**
+
+The last three changes, with the deposit now uploaded before the limit, cut a whole lunch from 297.4 to 181.6 seconds (middle value of 3 live runs each).
 
 ## What Nym does not hide here
 

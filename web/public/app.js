@@ -353,7 +353,7 @@ function hideOffer(button, go, say) {
     go('Loading Nym…', 'Your address is hidden. Now choose a wallet.', async () => {
       nym = await import('/nym.bundle.js');
       try {
-        hiding = await nym.hideAddress(say);
+        hiding = await nym.hideAddress(say, own.warmUp);
       } catch (e) {
         console.error(e);
         if (e.ours) throw e;
@@ -370,7 +370,7 @@ function hideOffer(button, go, say) {
     el('p', {
       className: 'hint',
       textContent:
-        'Optional and much slower: a whole lunch can take 4 to 5 minutes. Uses the Nym network and starts a new canteen. It doesn’t cover a wallet app, or the page you already loaded.',
+        'Optional and much slower: a whole lunch takes about 3 minutes. Uses the Nym network and starts a new canteen. It doesn’t cover a wallet app, or the page you already loaded.',
     }),
   );
 }
@@ -543,6 +543,7 @@ $('fresh').addEventListener('click', async () => {
   }
 });
 (async function loop() {
-  if (!document.hidden) await refresh();
+  // Nym is slow, so nothing else should compete with a wallet step. The page refreshes when the step ends.
+  if (!document.hidden && !(hiding && busy.has('wallet'))) await refresh();
   setTimeout(loop, 1500);
 })();
