@@ -1,7 +1,18 @@
 // The student's own wallet. Everything here runs in the student's browser.
-// The keys stay in their wallet, amounts are hidden before they leave this page, and private numbers are
+// The keys stay in their wallet, or in this browser for a test wallet made here. Amounts are hidden before they leave this page, and private numbers are
 // opened here with a permit only this wallet can sign. None of those numbers are sent to our server.
-import { createPublicClient, createWalletClient, custom, fallback, getAddress, http, parseAbi } from 'viem';
+import {
+  createPublicClient,
+  createWalletClient,
+  custom,
+  encodeFunctionData,
+  fallback,
+  getAddress,
+  http,
+  keccak256,
+  parseAbi,
+} from 'viem';
+import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts';
 import { bscTestnet, sepolia } from 'viem/chains';
 import { createFhevmClient, setFhevmRuntimeConfig } from '@fhevm/sdk/viem';
 import { bscTestnet as fheBscTestnet, sepolia as fheSepolia } from '@fhevm/sdk/chains';
@@ -55,9 +66,12 @@ export const wallets = () =>
       : [];
 
 let provider, address;
+let local; // a throwaway test wallet made on this page, if the visitor chose that
 let permits = {}; // memory only, so closing the page locks the receipts again
 let opened = new Map();
 export const account = () => address;
+/** True when the wallet lives in this page, so nothing has to be confirmed in a wallet app. */
+export const here = () => Boolean(local);
 export const canRead = (contract) => Boolean(permits[contract]);
 
 const plain = (e) => {
@@ -90,9 +104,50 @@ export const connect = (chosen, onChange) =>
       });
     }
     provider = chosen;
+    local = undefined;
     address = a.toLowerCase();
     fhe.ready.catch(() => {}); // start loading now, so the next steps are quicker
   });
+
+const KEY = 'sametray:test-wallet';
+export const hasTestWallet = () => Boolean(localStorage.getItem(KEY));
+/**
+ * Makes a throwaway wallet in this browser, for test money only. The key never leaves the page.
+ * With `fresh` (used with Nym) it is always a new one and is never saved, so it can't be linked to an
+ * earlier visit. Otherwise it is kept in this browser, so refreshing the page doesn't lose it.
+ */
+export function useTestWallet(fresh) {
+  let key = fresh ? undefined : localStorage.getItem(KEY);
+  if (!key) {
+    key = generatePrivateKey();
+    if (!fresh) localStorage.setItem(KEY, key);
+  }
+  local = privateKeyToAccount(key);
+  provider = undefined;
+  permits = {};
+  opened = new Map();
+  address = local.address.toLowerCase();
+  fhe.ready.catch(() => {}); // start loading now, so the next steps are quicker
+}
+
+// Signs on this page and sends the finished transaction through the page's own network calls.
+async function sendFromHere(to, functionName, args) {
+  const request = await pub.prepareTransactionRequest({
+    account: local,
+    to,
+    data: encodeFunctionData({ abi, functionName, args }),
+    maxFeePerGas: FEE,
+    maxPriorityFeePerGas: FEE,
+    type: 'eip1559',
+  });
+  const raw = await local.signTransaction(request);
+  const hash = keccak256(raw);
+  // A lost answer may be asked for again. The same signed payment can only count once, so "already sent" is fine.
+  await pub.sendRawTransaction({ serializedTransaction: raw }).catch((e) => {
+    if (!/already known|nonce too low|already exists|already imported/i.test(`${e.details} ${e.message}`)) throw e;
+  });
+  return hash;
+}
 
 const signer = async () => {
   const w = createWalletClient({ account: address, chain: bscTestnet, transport: custom(provider) });
@@ -108,15 +163,18 @@ const signer = async () => {
   return w;
 };
 const send = async (to, functionName, args) => {
-  const w = await signer();
-  const hash = await w.writeContract({
-    address: to,
-    abi,
-    functionName,
-    args,
-    maxFeePerGas: FEE,
-    maxPriorityFeePerGas: FEE,
-  });
+  const hash = local
+    ? await sendFromHere(to, functionName, args)
+    : await (
+        await signer()
+      ).writeContract({
+        address: to,
+        abi,
+        functionName,
+        args,
+        maxFeePerGas: FEE,
+        maxPriorityFeePerGas: FEE,
+      });
   const r = await pub.waitForTransactionReceipt({ hash, timeout: 60_000 });
   if (r.status !== 'success') throw new Error('The network refused this. Nothing was changed.');
 };
@@ -141,7 +199,7 @@ export const unlock = (contract) =>
       startTimestamp: Math.floor(Date.now() / 1000) - 60,
       durationSeconds: 86400,
       signerAddress: getAddress(who),
-      signer: await signer(),
+      signer: local ?? (await signer()),
       transportKeyPair,
     });
     if (who !== address) throw new Error('The wallet account changed. Try again.');
@@ -176,12 +234,12 @@ export const setUp = (contract, cents, limit, say) =>
     if (!localStorage.getItem(depositKey(contract))) {
       say('Hiding your amounts on this device. The first time can take 30 seconds…');
       const amount = await hide(units(cents), HIDDEN);
-      say('Confirm the deposit in your wallet (1 of 2)…');
+      say(local ? 'Sending your deposit (1 of 2)…' : 'Confirm the deposit in your wallet (1 of 2)…');
       await send(HIDDEN, 'confidentialTransferAndCall', [contract, ...amount, '0x']);
       localStorage.setItem(depositKey(contract), '1');
     }
     const hidden = await hiddenLimit;
-    say('Confirm the limit in your wallet (2 of 2)…');
+    say(local ? 'Sending your secret limit (2 of 2)…' : 'Confirm the limit in your wallet (2 of 2)…');
     await send(contract, 'setAidLimit', hidden);
   });
 

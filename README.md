@@ -52,6 +52,7 @@ These rules are set in [`contracts/SameTray.sol`](contracts/SameTray.sol) and ch
 
 - **"My wallet" in the demo:** you join with your own wallet. Your browser hides the amounts before sending them, and opens your receipts with a permit only your wallet can sign. Our server gets your wallet address, prices, refund amounts and order numbers, all of which are public anyway. The code is [`web/wallet/index.js`](web/wallet/index.js). You still trust this site to send you that code.
 - **Vercel:** it shows the pages and passes calls on to our server, so it sees each visitor's internet address and the same details our server gets. It holds no keys.
+- **"Make a test wallet here":** for visitors without a wallet app. The key is made and kept in the browser and never sent anywhere. It is for test money only: browser storage isn't a safe place for real money.
 - **Maya and Leo:** they are pretend, so you can try the app without a wallet. Our server holds their keys and could open their receipts. Each has a secret limit on aid per lunch, like a wallet student.
 - **The cashier and the sponsor:** these are also run by our server. The sponsor's key can't open a student's receipts, but the sponsor does know how much aid it gave.
 
@@ -61,7 +62,8 @@ Before connecting a wallet, a visitor can press "Hide my internet address first"
 
 - **No quiet fallback:** a call that can't go through Nym fails. The page's security policy also makes the browser refuse direct calls.
 - **See for yourself:** the page lists every service it called, and how many calls used Nym, went direct, were blocked or failed.
-- **Not covered:** the wallet app sends payments through its own servers, which see the real address. The page itself and Zama's public key files load before Nym starts.
+- **Payments too:** with a test wallet made on the page, signed payments go through Nym like everything else. With Nym on, that wallet is always new and is never saved, so it can't be linked to an earlier visit.
+- **Not covered:** a wallet app sends payments through its own servers, which see the real address. The page itself and Zama's public key files load before Nym starts.
 - **Speed over strength:** we turn off Nym's cover traffic and random delays, which makes it faster but weaker against someone watching the whole network.
 - Exits are shared, so this doesn't give each student their own address.
 

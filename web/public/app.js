@@ -138,7 +138,7 @@ function phoneSlip(o) {
         disabled: busy.has(key),
         onclick: () =>
           who === 'guest'
-            ? act('phone', key, 'Confirm the payment in your wallet…', 'Payment sent.', () =>
+            ? act('phone', key, own.here() ? 'Paying…' : 'Confirm the payment in your wallet…', 'Payment sent.', () =>
                 own.pay(last.till.address, o.id),
               )
             : act('phone', key, 'Paying…', 'Payment sent.', '/api/pay', { student: who, id: o.id }),
@@ -206,7 +206,7 @@ function drawWallet() {
     ? `${students[phone]} is pretend, so our server holds this key and could open these receipts.` +
       (s?.limit ? ` Secret limit: at most ${usd(s.limit)} of aid per lunch, so the sponsor can’t be sure either.` : '')
     : joined && s?.ready
-      ? 'Your keys stay in your wallet. Private numbers are opened on this device only.'
+      ? `Your key stays in ${own.here() ? 'this browser' : 'your wallet'}. Private numbers are opened on this device only.`
       : '';
   $('balances').hidden = mine && !(joined && s?.ready && !s.locked);
   $('phone-orders').hidden = mine && !(joined && s?.ready);
@@ -236,14 +236,21 @@ function drawWallet() {
   const go = (working, done, job) => act('phone', 'wallet', working, done, job);
   const say = (t) => note('phone', t, false, true);
   if (step === 'loading') box.replaceChildren(text('Loading the wallet part…'));
-  else if (step === 'connect0')
-    box.replaceChildren(
-      text('No wallet found in this browser. Add one like MetaMask, or open this page inside your wallet app.'),
-    );
   else if (step.startsWith('connect'))
     box.replaceChildren(
       text('Pay from your own wallet. We never see your key, or how your lunch was paid for.'),
       ...(hiding ? [] : [hideOffer(button, go, say)]),
+      button(!hiding && own.hasTestWallet() ? 'Use my test wallet' : 'Make a test wallet here', () => {
+        own.useTestWallet(Boolean(hiding));
+        note('phone', 'Your test wallet is ready.');
+        refresh();
+      }),
+      el('p', {
+        className: 'hint',
+        textContent: hiding
+          ? 'No app needed. It’s new, its payments go through Nym too, and it’s gone when you close or refresh this page.'
+          : 'No app needed. The key is made and kept in this browser. Use it for test money only.',
+      }),
       ...own
         .wallets()
         .map((x) =>
@@ -251,6 +258,9 @@ function drawWallet() {
             go('Waiting for your wallet…', 'Wallet connected.', () => own.connect(x.provider, refresh)),
           ),
         ),
+      hiding && own.wallets().length
+        ? el('p', { className: 'hint', textContent: 'A wallet app sends payments itself, so those skip Nym.' })
+        : '',
     );
   else if (step === 'other')
     box.replaceChildren(
@@ -261,7 +271,11 @@ function drawWallet() {
       text(
         'Join as a student and get $40 of test money, $8 of meal aid, and test BNB for fees. It is all free and worth nothing.',
       ),
-      text('Your wallet address will be public on the test network, so use one you don’t mind showing.'),
+      text(
+        own.here()
+          ? 'Your test wallet’s address will be public on the test network.'
+          : 'Your wallet address will be public on the test network, so use one you don’t mind showing.',
+      ),
       button('Join this canteen', () =>
         go('Adding you to the canteen, about 20 seconds…', 'You joined.', () =>
           call('/api/join', { address: own.account() }),
@@ -289,7 +303,11 @@ function drawWallet() {
           const most = $('most').value.trim() === '' ? null : toCents($('most').value);
           if (!put || put > 4000) return note('phone', 'Enter an amount between $0.01 and $40.', true);
           if (Number.isNaN(most)) return note('phone', 'Enter a limit like 5.00, or leave it empty.', true);
-          go('Getting ready…', 'All set. Open your receipts next.', () => own.setUp(contract, put, most, say));
+          const mineHere = own.here();
+          go('Getting ready…', mineHere ? 'All set.' : 'All set. Open your receipts next.', async () => {
+            await own.setUp(contract, put, most, say);
+            if (mineHere) await own.unlock(contract); // nothing to confirm, so save a step
+          });
         },
       },
       ...field('put', 'Money to put in', suggest(15, 35), 'Part of your $40. Nobody else can see how much.'),
@@ -304,9 +322,13 @@ function drawWallet() {
     box.replaceChildren(form);
   } else if (step === 'unlock')
     box.replaceChildren(
-      text('Your wallet will ask you to sign. It’s free, and it lets this page read your private numbers.'),
+      text(
+        own.here()
+          ? 'This lets the page read your private numbers. It’s free.'
+          : 'Your wallet will ask you to sign. It’s free, and it lets this page read your private numbers.',
+      ),
       button('Open my receipts', () =>
-        go('Sign in your wallet…', 'Opening, about 10 seconds.', () => own.unlock(contract)),
+        go(own.here() ? 'Opening…' : 'Sign in your wallet…', 'Opening, about 10 seconds.', () => own.unlock(contract)),
       ),
     );
   else if (step.startsWith('open'))
@@ -328,7 +350,7 @@ function drawWallet() {
 
 function hideOffer(button, go, say) {
   const b = button('Hide my internet address first', () =>
-    go('Loading Nym…', 'Your address is hidden. Now connect your wallet.', async () => {
+    go('Loading Nym…', 'Your address is hidden. Now choose a wallet.', async () => {
       nym = await import('/nym.bundle.js');
       try {
         hiding = await nym.hideAddress(say);
@@ -347,7 +369,7 @@ function hideOffer(button, go, say) {
     el('p', {
       className: 'hint',
       textContent:
-        'Optional and slower. Uses the Nym network and starts a new canteen. It doesn’t cover your wallet app, or the page you already loaded.',
+        'Optional and slower. Uses the Nym network and starts a new canteen. It doesn’t cover a wallet app, or the page you already loaded.',
     }),
   );
 }
@@ -363,6 +385,9 @@ function drawReport() {
   $('report-ip').textContent = same
     ? 'This copy runs on your own computer, so its own calls don’t use Nym.'
     : `Our server saw ${hiding.before} before. Now it sees ${hiding.after}, a Nym exit shared with other people.`;
+  $('report-wallet').textContent = own?.here()
+    ? 'Your test wallet’s payments are included above.'
+    : 'A wallet app sends payments through its own servers, which see your real address.';
   $('report-rows').replaceChildren(
     ...nym
       .report()
