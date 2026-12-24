@@ -474,8 +474,9 @@ function drawGuide() {
       ),
     );
   else {
-    const { title, text } = STEPS[step - 1];
+    const { title, text, links } = STEPS[step - 1];
     const end = step === STEPS.length;
+    const sources = end ? recording.links : links;
     box.replaceChildren(
       el(
         'div',
@@ -485,12 +486,8 @@ function drawGuide() {
           textContent: `Recorded ${recording.date}, step ${step} of ${STEPS.length}`,
         }),
         el('p', {}, el('strong', { textContent: title + ' ' }), text),
-        end
-          ? el(
-              'p',
-              { className: 'links' },
-              ...recording.links.map((l) => el('a', { ...l, target: '_blank', rel: 'noopener' })),
-            )
+        sources
+          ? el('p', { className: 'links' }, ...sources.map((l) => el('a', { ...l, target: '_blank', rel: 'noopener' })))
           : null,
       ),
       el(

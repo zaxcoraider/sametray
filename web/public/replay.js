@@ -3,7 +3,13 @@
 export const STEPS = [
   {
     title: 'Leo orders a $10 lunch.',
-    text: 'He has $2 of his own and $8 of meal aid. The aid is his secret: he doesn’t want the cashier to know.',
+    text: 'He has $2 of his own and $8 of meal aid. Aid pays for the food, but it can also show staff who needs help. In a Scottish trial, tills told staff who got free meals. Leo wants to keep it private.',
+    links: [
+      {
+        textContent: 'Read the Scottish report',
+        href: 'https://www.gov.scot/publications/free-school-meals-test-change-evaluation-expanded-eligibility-s1-s3-pupils-receipt-scottish-child-payment/pages/5/',
+      },
+    ],
   },
   { title: 'Leo pays.', text: 'The till says Paid, but not how. Only Leo’s phone shows that $8 of it was meal aid.' },
   {
