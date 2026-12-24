@@ -2,7 +2,7 @@
 
 **A cashier can refund your lunch without finding out you had help paying for it.**
 
-[Live demo](https://sametray.vercel.app) · [Guess who had help](https://sametray.vercel.app/guess) · [Proof page](https://sametray.vercel.app/proof) · [Contract](https://testnet.bscscan.com/address/0x81fda7ecd451f4f34a4916acfdbd564a6e26a27e)
+[Live demo](https://sametray.vercel.app) · [Recorded lunch](https://sametray.vercel.app/#recorded) · [Guess who had help](https://sametray.vercel.app/guess) · [Proof page](https://sametray.vercel.app/proof) · [Contract](https://testnet.bscscan.com/address/0x81fda7ecd451f4f34a4916acfdbd564a6e26a27e)
 
 ## Proof
 
@@ -23,6 +23,10 @@ In the live demo and on the proof page, the students, café and money are preten
 
 ## What it looks like
 
+![Two refunded lunches look the same on the till. Only Leo's phone shows the meal aid.](docs/images/refund.png)
+
+A recording of two real testnet lunches from December 23, 2026. On the till, both orders look the same. Only Leo's phone shows the aid.
+
 | Can you tell who had help?                                            | Every public step, compared (first 3 of 7 shown)                               |
 | --------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | ![Two students with the same lunch and refund](docs/images/guess.png) | ![Proof page: all 7 steps look the same, first 3 shown](docs/images/proof.png) |
@@ -38,7 +42,11 @@ In the live demo and on the proof page, the students, café and money are preten
 
 No wallet or sign-up.
 
-1. Open the [canteen](https://sametray.vercel.app). Press **Leo**, then **Create order**.
+**Fastest:** press **Watch a recorded lunch** on the [canteen](https://sametray.vercel.app). It takes four steps, with no waiting, and links to the real transactions.
+
+**Live:**
+
+1. Open the [canteen](https://sametray.vercel.app). **Leo** is already chosen, so press **Create order**.
 2. On the student phone, press **Pay $10.00**.
 3. On the till, press **Refund** to give back $7.
 4. Compare the two sides. The till says "$7.00 refunded". Leo's phone says $2 of his own money and $5 of meal aid.

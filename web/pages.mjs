@@ -22,6 +22,7 @@ for (const f of [
   'style.css',
   'ui.js',
   'app.js',
+  'replay.js',
   'sponsor.js',
   'proof.js',
   'guess.js',

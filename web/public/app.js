@@ -1,4 +1,5 @@
 import { $, call, el, toCents, usd } from '/ui.js';
+import { load, STEPS } from '/replay.js';
 
 let buyer, phone;
 let own; // the wallet code, loaded only when someone chooses "My wallet" because it is large
@@ -8,6 +9,9 @@ const students = { student1: 'Maya', student2: 'Leo' };
 const busy = new Set(); // order actions in progress, so a redraw keeps their buttons disabled
 const typed = {}; // refund amounts being typed
 const last = {};
+let recording,
+  step = 0; // the recorded lunch: which step is on screen, or 0 when the screen is live
+const shown = () => (step ? recording.steps[step - 1] : last);
 
 // When each private number started opening, so a long wait can be explained instead of looking broken.
 const opening = {};
@@ -21,8 +25,8 @@ const slowNote = (sent) =>
   el(
     'p',
     { className: 'slow' },
-    `Zama’s test network seems slow right now. ${sent} This page keeps trying. Meanwhile, see the `,
-    el('a', { href: '/proof', textContent: 'proof' }),
+    `Zama’s test network seems slow right now. ${sent} This page keeps trying. Meanwhile, `,
+    el('a', { href: '#recorded', textContent: 'watch a recorded lunch' }),
     '.',
   );
 
@@ -77,14 +81,14 @@ function tillSlip(o) {
       el('span', { textContent: usd(o.price) }),
     ),
   );
-  const state = isSlow(key) ? 'Still checking payment' : tillWords[o.status];
+  const state = !o.recorded && isSlow(key) ? 'Still checking payment' : tillWords[o.status];
   const word = o.refunded ? `${state}, ${usd(o.refunded)} refunded` : state;
   const line = el(
     'div',
     { className: 'slip-line' },
     el('span', { className: 'status ' + o.status, textContent: o.settled ? word + ', collected' : word }),
   );
-  if (o.status === 'paid' && !o.settled) {
+  if (o.status === 'paid' && !o.settled && !o.recorded) {
     if (left > 0.001) {
       const input = el('input', {
         inputMode: 'decimal',
@@ -132,7 +136,7 @@ function tillSlip(o) {
       );
   }
   slip.append(line);
-  if (isSlow(key)) slip.append(slowNote('The payment was sent, and nothing is lost.'));
+  if (!o.recorded && isSlow(key)) slip.append(slowNote('The payment was sent, and nothing is lost.'));
   return slip;
 }
 
@@ -147,7 +151,8 @@ function phoneSlip(o) {
       el('span', { textContent: usd(o.price) }),
     ),
   );
-  if (o.status === 'waiting') {
+  if (o.recorded && o.status === 'waiting') slip.append(el('p', { textContent: 'Ready to pay.' }));
+  else if (o.status === 'waiting') {
     const who = phone;
     slip.append(
       el('button', {
@@ -167,7 +172,7 @@ function phoneSlip(o) {
     slip.append(el('p', { className: 'status unpaid', textContent: 'Not enough money. Nothing was taken.' }));
   else if (o.status === 'locked')
     slip.append(el('p', { textContent: 'Locked. Open your receipts above to read this one.' }));
-  else if (isSlow(phone + o.id))
+  else if (!o.recorded && isSlow(phone + o.id))
     slip.append(slowNote(`The ${o.refunded ? 'refund' : 'payment'} was sent, and nothing is lost.`));
   else if (o.status === 'checking' || !o.from)
     slip.append(
@@ -218,6 +223,14 @@ let walletStep = '';
 const suggest = (from, to) => (from + (crypto.getRandomValues(new Uint32Array(1))[0] % (to - from + 1))).toFixed(2);
 function drawWallet() {
   const box = $('wallet');
+  if (step) {
+    box.replaceChildren();
+    walletStep = '';
+    $('whose').textContent =
+      `${students[phone]} is pretend, so we opened these with their key. The cashier’s key can’t.`;
+    $('balances').hidden = $('phone-orders').hidden = false;
+    return;
+  }
   const mine = phone === 'guest';
   const s = last.guest,
     guest = last.till?.guest,
@@ -231,7 +244,7 @@ function drawWallet() {
       : '';
   $('balances').hidden = mine && !(joined && s?.ready && !s.locked);
   $('phone-orders').hidden = mine && !(joined && s?.ready);
-  const step = !mine
+  const stage = !mine
     ? ''
     : !own
       ? 'loading'
@@ -248,7 +261,7 @@ function drawWallet() {
               : s.locked
                 ? 'unlock'
                 : 'open' + s.limit;
-  const now = step + own?.account() + Boolean(hiding) + busy.has('wallet');
+  const now = stage + own?.account() + Boolean(hiding) + busy.has('wallet');
   if (now === walletStep) return; // so a redraw never wipes what someone is typing
   walletStep = now;
   const text = (t) => el('p', { textContent: t });
@@ -256,8 +269,8 @@ function drawWallet() {
     el('button', { type: 'button', className: 'main', textContent: label, disabled: busy.has('wallet'), onclick });
   const go = (working, done, job) => act('phone', 'wallet', working, done, job);
   const say = (t) => note('phone', t, false, true);
-  if (step === 'loading') box.replaceChildren(text('Loading the wallet part…'));
-  else if (step.startsWith('connect'))
+  if (stage === 'loading') box.replaceChildren(text('Loading the wallet part…'));
+  else if (stage.startsWith('connect'))
     box.replaceChildren(
       text('Pay from your own wallet. We never see your key, or how your lunch was paid for.'),
       ...(hiding ? [] : [hideOffer(button, go, say)]),
@@ -283,11 +296,11 @@ function drawWallet() {
         ? el('p', { className: 'hint', textContent: 'A wallet app sends payments itself, so those skip Nym.' })
         : '',
     );
-  else if (step === 'other')
+  else if (stage === 'other')
     box.replaceChildren(
       text('Another wallet joined this canteen. Switch back to it in your wallet, or press Start fresh below.'),
     );
-  else if (step === 'join')
+  else if (stage === 'join')
     box.replaceChildren(
       text(
         'Join as a student and get $40 of test money, $8 of meal aid, and test BNB for fees. It is all free and worth nothing.',
@@ -303,7 +316,7 @@ function drawWallet() {
         ),
       ),
     );
-  else if (step === 'setup') {
+  else if (stage === 'setup') {
     const field = (id, label, value, hint) => [
       el('label', { htmlFor: id, textContent: label }),
       el(
@@ -341,7 +354,7 @@ function drawWallet() {
       el('button', { className: 'main', textContent: 'Set up privately', disabled: busy.has('wallet') }),
     );
     box.replaceChildren(form);
-  } else if (step === 'unlock')
+  } else if (stage === 'unlock')
     box.replaceChildren(
       text(
         own.here()
@@ -352,7 +365,7 @@ function drawWallet() {
         go(own.here() ? 'Opening…' : 'Sign in your wallet…', 'Opening, about 10 seconds.', () => own.unlock(contract)),
       ),
     );
-  else if (step.startsWith('open'))
+  else if (stage.startsWith('open'))
     box.replaceChildren(
       ...(s.limit === null
         ? []
@@ -424,22 +437,99 @@ function drawReport() {
   );
 }
 
+// The strip above the tray: offers the recorded lunch, then explains each step of it.
+function drawGuide() {
+  const box = $('guide');
+  box.hidden = !step && (Boolean(hiding) || Boolean(last.till?.orders.length));
+  $('new-order').hidden = $('fresh').parentNode.hidden = Boolean(step);
+  const key = String(step);
+  if (box.dataset.step === key) return; // keeps the focus on the button
+  const had = box.contains(document.activeElement);
+  box.dataset.step = key;
+  box.classList.toggle('playing', step > 0);
+  const button = (textContent, onclick, className = '') =>
+    el('button', { type: 'button', textContent, onclick, className });
+  if (!step)
+    box.replaceChildren(
+      el(
+        'p',
+        {},
+        el('strong', { textContent: 'New here? ' }),
+        'See a real lunch and refund in four steps, with no waiting.',
+      ),
+      el(
+        'div',
+        { className: 'guide-buttons' },
+        button('Watch a recorded lunch', () => play(1)),
+      ),
+    );
+  else {
+    const { title, text } = STEPS[step - 1];
+    const end = step === STEPS.length;
+    box.replaceChildren(
+      el(
+        'div',
+        {},
+        el('p', {
+          className: 'guide-label',
+          textContent: `Recorded ${recording.date}, step ${step} of ${STEPS.length}`,
+        }),
+        el('p', {}, el('strong', { textContent: title + ' ' }), text),
+        end
+          ? el(
+              'p',
+              { className: 'links' },
+              ...recording.links.map((l) => el('a', { ...l, target: '_blank', rel: 'noopener' })),
+            )
+          : null,
+      ),
+      el(
+        'div',
+        { className: 'guide-buttons' },
+        step > 1 ? button('Back', () => play(step - 1), 'quiet') : null,
+        end ? null : button('Next', () => play(step + 1)),
+        button(end ? 'Try it live' : 'Stop', () => play(0), end ? '' : 'quiet'),
+      ),
+    );
+    if (had) box.querySelector('.guide-buttons button:not(.quiet)').focus({ preventScroll: true });
+  }
+}
+
+async function play(next) {
+  if (next && !recording) {
+    try {
+      recording = await load();
+    } catch {
+      return note('till', 'The recording did not load. Try again.', true);
+    }
+  }
+  const was = step;
+  step = next;
+  if (!step && location.hash === '#recorded') history.replaceState(null, '', location.pathname);
+  if (step && !was) $('guide').scrollIntoView({ block: 'nearest' });
+  note('till');
+  if (Boolean(was) !== Boolean(step) || step) pickPhone('student2');
+}
+
 function draw() {
+  drawGuide();
   drawWallet();
+  const { till } = shown();
   const focus = document.activeElement?.id,
     at = document.activeElement?.selectionStart;
-  if (last.till)
+  if (till)
     $('till-orders').replaceChildren(
-      ...(last.till.orders.length
-        ? last.till.orders.map(tillSlip)
+      ...(till.orders.length
+        ? till.orders.map(tillSlip)
         : [
             el('p', {
               className: 'empty',
-              textContent: 'No orders yet. Choose a student, enter a price and create the first one.',
+              textContent:
+                'Start here: press Create order. Then pay on the student phone, and come back to give a refund.',
             }),
           ]),
     );
-  const s = last[phone];
+  const s = shown()[phone];
   $('own').textContent = s?.own == null ? '…' : usd(s.own);
   $('aid').textContent = s?.aid == null ? '…' : usd(s.aid);
   if (s)
@@ -466,6 +556,7 @@ function draw() {
 
 let seen = '';
 async function refresh() {
+  if (step) return;
   drawReport();
   const who = phone;
   try {
@@ -478,7 +569,7 @@ async function refresh() {
     if (Boolean(students.guest) !== Boolean(till.guest?.joined)) {
       if (till.guest?.joined) students.guest = 'You';
       else delete students.guest;
-      if (!students[buyer]) buyer = 'student1';
+      if (!students[buyer]) buyer = 'student2';
       pickBuyer(buyer);
     }
     if (student) last[who] = student;
@@ -493,9 +584,10 @@ async function refresh() {
     } else delete last.guest;
     $('contract').href = 'https://testnet.bscscan.com/address/' + till.address;
   } catch (e) {
-    if (!last.till) note('till', e.message, true, true);
+    if (!last.till && !step) note('till', e.message, true, true);
     return;
   }
+  if (step) return; // the recording started while we were asking
   const late = [
     ...last.till.orders.map((o) => timeOpening('till' + o.id, o.status === 'checking')),
     ...(last[who]?.orders ?? []).map((o) =>
@@ -517,7 +609,7 @@ async function refresh() {
   }
 }
 
-buyer = phone = 'student1';
+buyer = phone = 'student2'; // Leo has aid, so the first lunch shows what the app does
 const pickBuyer = (k) => {
   buyer = k;
   choices($('buyers'), students, buyer, pickBuyer);
@@ -525,7 +617,8 @@ const pickBuyer = (k) => {
 const pickPhone = (k) => {
   phone = k;
   note('phone');
-  choices($('people'), { student1: 'Maya', student2: 'Leo', guest: 'My wallet' }, phone, pickPhone);
+  const people = { student1: 'Maya', student2: 'Leo', ...(step ? {} : { guest: 'My wallet' }) };
+  choices($('people'), people, phone, pickPhone);
   if (k === 'guest' && !own)
     import('/wallet.bundle.js').then(
       (m) => {
@@ -557,6 +650,8 @@ $('new-order').addEventListener('submit', (e) => {
     },
   ).then(() => {
     if (phone !== who) pickPhone(who);
+    // On a phone the two screens are stacked, so bring the Pay button into view.
+    if (matchMedia('(max-width: 62rem)').matches) $('phone-title').scrollIntoView({ block: 'start' });
   });
 });
 $('fresh').addEventListener('click', async () => {
@@ -570,6 +665,9 @@ $('fresh').addEventListener('click', async () => {
     $('fresh').disabled = false;
   }
 });
+const fromLink = () => location.hash === '#recorded' && !step && play(1);
+addEventListener('hashchange', fromLink);
+fromLink();
 (async function loop() {
   // Nym is slow, so nothing else should compete with a wallet step. The page refreshes when the step ends.
   if (!document.hidden && !(hiding && busy.has('wallet'))) await refresh();

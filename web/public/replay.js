@@ -1,0 +1,62 @@
+// A real lunch from Dec 23, 2026, shown again without waiting for the network.
+// The transactions are public. Each student's own numbers were opened with that student's key.
+export const STEPS = [
+  {
+    title: 'Leo orders a $10 lunch.',
+    text: 'He has $2 of his own and $8 of meal aid. The cashier sees only his name and the price.',
+  },
+  { title: 'Leo pays.', text: 'The till shows one word: Paid. Only Leo’s phone shows that $8 of it was meal aid.' },
+  {
+    title: 'The cashier refunds $5.',
+    text: 'Leo gets his own $2 back first, and $3 returns to meal aid. The till shows only the $5.',
+  },
+  {
+    title: 'Who had help?',
+    text: 'Maya bought the same lunch with only her own money. On the till, the two orders look the same. Press Maya on the student phone to compare.',
+  },
+];
+
+// What each student had, paid with and got back, in dollars.
+const people = {
+  student1: { name: 'Maya', id: 1, had: { own: 10, aid: 0 }, from: { own: 10, aid: 0 }, back: { own: 5, aid: 0 } },
+  student2: { name: 'Leo', id: 2, had: { own: 2, aid: 8 }, from: { own: 2, aid: 8 }, back: { own: 2, aid: 3 } },
+};
+
+export async function load() {
+  const r = await fetch('/proof.json');
+  if (!r.ok) throw new Error('No recording');
+  const { at, normal } = await r.json();
+  const at4 = (n) => {
+    const done = { waiting: n < 2, refunded: n > 2 ? 5 : 0 };
+    const order = (p) => ({
+      id: p.id,
+      name: p.name,
+      price: 10,
+      refunded: done.refunded,
+      status: done.waiting ? 'waiting' : 'paid',
+      from: p.from,
+      back: p.back,
+      recorded: true,
+    });
+    const view = (p) => {
+      const left = (k) => p.had[k] - (done.waiting ? 0 : p.from[k]) + (done.refunded ? p.back[k] : 0);
+      return { name: p.name, own: left('own'), aid: left('aid'), orders: [order(p)] };
+    };
+    const { student1, student2 } = people;
+    return {
+      till: { orders: n === 4 ? [order(student2), order(student1)] : [order(student2)] },
+      student1: n === 4 ? view(student1) : { name: 'Maya', ...student1.had, orders: [] },
+      student2: view(student2),
+    };
+  };
+  return {
+    date: new Date(at).toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' }),
+    steps: STEPS.map((_, i) => at4(i + 1)),
+    links: ['student2', 'student1'].flatMap((s) =>
+      ['pay', 'refund'].map((k) => ({
+        href: 'https://testnet.bscscan.com/tx/' + normal.txs[s][k],
+        textContent: `${people[s].name}’s ${k === 'pay' ? 'payment' : 'refund'}`,
+      })),
+    ),
+  };
+}
