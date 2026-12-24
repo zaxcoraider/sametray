@@ -87,7 +87,7 @@ The [proof page](https://sametray.vercel.app/proof) repeats the normal and swapp
 | Quiet, cash back | A simple model: staff see nothing, so every refund is cash            | 0 of 100         | $176.10                    |
 | SameTray         | The real contract on a local chain                                    | 0 of 100         | $0                         |
 
-- **Why the first till exists:** in a [Scottish Government trial](https://www.gov.scot/publications/free-school-meals-test-change-evaluation-expanded-eligibility-s1-s3-pupils-receipt-scottish-child-payment/pages/5/), tills told staff which pupils got free meals. That trial wasn't about refunds.
+- **Why the first till exists:** in a [Scottish Government trial](https://www.gov.scot/publications/free-school-meals-test-change-evaluation-expanded-eligibility-s1-s3-pupils-receipt-scottish-child-payment/pages/5/), tills told staff which pupils got free meals. Other pupils couldn't see it, and the report says this helped reduce stigma. SameTray goes one step further: staff can't see it either. That trial wasn't about refunds. (The report's site blocks visitors from some places.)
 - **What we compared for SameTray:** everything the cashier can read, and every public record of the payment and refund. The cashier also tried to open 1,200 private numbers and was refused every time.
 - **The first two results follow from how those tills work.** The test shows the choice they force, and that the real contract avoids it.
 - **Repeats:** two more runs with other random lunches (`SEED=7` and `SEED=99`) gave 0 of 100 and $0 for SameTray too.

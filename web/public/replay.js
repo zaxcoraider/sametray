@@ -3,7 +3,7 @@
 export const STEPS = [
   {
     title: 'Leo orders a $10 lunch.',
-    text: 'He has $2 of his own and $8 of meal aid. Aid pays for the food, but it can also show staff who needs help. In a Scottish trial, tills told staff who got free meals. Leo wants to keep it private.',
+    text: 'He has $2 of his own and $8 of meal aid. Aid pays for the food, but it can also show staff who needs help. In a Scottish trial, tills told staff, but not other pupils, who got free meals. Leo wants to keep it private.',
     links: [
       {
         textContent: 'Read the Scottish report',
