@@ -3,16 +3,16 @@
 export const STEPS = [
   {
     title: 'Leo orders a $10 lunch.',
-    text: 'He has $2 of his own and $8 of meal aid. The cashier sees only his name and the price.',
+    text: 'He has $2 of his own and $8 of meal aid. The aid is his secret: he doesn’t want the cashier to know.',
   },
-  { title: 'Leo pays.', text: 'The till shows one word: Paid. Only Leo’s phone shows that $8 of it was meal aid.' },
+  { title: 'Leo pays.', text: 'The till says Paid, but not how. Only Leo’s phone shows that $8 of it was meal aid.' },
   {
     title: 'The cashier refunds $5.',
-    text: 'Leo gets his own $2 back first, and $3 returns to meal aid. The till shows only the $5.',
+    text: 'The cashier knows about the refund, but not that $3 of it went back to meal aid. Leo’s phone shows both parts.',
   },
   {
     title: 'Who had help?',
-    text: 'Maya bought the same lunch with only her own money. On the till, the two orders look the same. Press Maya on the student phone to compare.',
+    text: 'Leo did, Maya didn’t. The cashier refunded both and still can’t tell. Press Maya on the student phone to compare.',
   },
 ];
 

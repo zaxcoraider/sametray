@@ -136,6 +136,16 @@ function tillSlip(o) {
       );
   }
   slip.append(line);
+  // The same line for everyone who paid: this is the one thing the till is never told.
+  if (o.status === 'paid')
+    slip.append(
+      el(
+        'p',
+        { className: 'untold' },
+        el('span', { textContent: 'Did meal aid help pay?' }),
+        el('strong', { textContent: 'The till can’t tell' }),
+      ),
+    );
   if (!o.recorded && isSlow(key)) slip.append(slowNote('The payment was sent, and nothing is lost.'));
   return slip;
 }

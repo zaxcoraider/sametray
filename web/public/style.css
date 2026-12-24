@@ -734,3 +734,12 @@ summary {
     flex: 1;
   }
 }
+.untold {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 2px dashed var(--ink);
+}
