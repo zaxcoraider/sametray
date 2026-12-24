@@ -656,3 +656,7 @@ summary {
     padding: 0 0.8rem;
   }
 }
+.slow {
+  margin-top: 0.5rem;
+  font-weight: 600;
+}

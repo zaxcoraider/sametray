@@ -9,6 +9,23 @@ const busy = new Set(); // order actions in progress, so a redraw keeps their bu
 const typed = {}; // refund amounts being typed
 const last = {};
 
+// When each private number started opening, so a long wait can be explained instead of looking broken.
+const opening = {};
+const isSlow = (key) => key in opening && Date.now() - opening[key] > (hiding ? 90_000 : 30_000);
+function timeOpening(key, stuck) {
+  if (stuck) opening[key] ??= Date.now();
+  else delete opening[key];
+  return isSlow(key);
+}
+const slowNote = (sent) =>
+  el(
+    'p',
+    { className: 'slow' },
+    `Zama’s test network seems slow right now. ${sent} This page keeps trying. Meanwhile, see the `,
+    el('a', { href: '/proof', textContent: 'proof' }),
+    '.',
+  );
+
 const timers = {};
 function note(where, text = '', bad = false, keep = false) {
   const n = $(where + '-note');
@@ -60,7 +77,8 @@ function tillSlip(o) {
       el('span', { textContent: usd(o.price) }),
     ),
   );
-  const word = o.refunded ? `${tillWords[o.status]}, ${usd(o.refunded)} refunded` : tillWords[o.status];
+  const state = isSlow(key) ? 'Still checking payment' : tillWords[o.status];
+  const word = o.refunded ? `${state}, ${usd(o.refunded)} refunded` : state;
   const line = el(
     'div',
     { className: 'slip-line' },
@@ -114,6 +132,7 @@ function tillSlip(o) {
       );
   }
   slip.append(line);
+  if (isSlow(key)) slip.append(slowNote('The payment was sent, and nothing is lost.'));
   return slip;
 }
 
@@ -148,6 +167,8 @@ function phoneSlip(o) {
     slip.append(el('p', { className: 'status unpaid', textContent: 'Not enough money. Nothing was taken.' }));
   else if (o.status === 'locked')
     slip.append(el('p', { textContent: 'Locked. Open your receipts above to read this one.' }));
+  else if (isSlow(phone + o.id))
+    slip.append(slowNote(`The ${o.refunded ? 'refund' : 'payment'} was sent, and nothing is lost.`));
   else if (o.status === 'checking' || !o.from)
     slip.append(
       el('p', {
@@ -475,8 +496,15 @@ async function refresh() {
     if (!last.till) note('till', e.message, true, true);
     return;
   }
+  const late = [
+    ...last.till.orders.map((o) => timeOpening('till' + o.id, o.status === 'checking')),
+    ...(last[who]?.orders ?? []).map((o) =>
+      timeOpening(who + o.id, o.status === 'checking' || (o.status === 'paid' && !o.from)),
+    ),
+  ];
   const now = JSON.stringify([
     last,
+    late,
     phone,
     own?.account(),
     own?.wallets().length,
