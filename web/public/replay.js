@@ -11,10 +11,13 @@ export const STEPS = [
       },
     ],
   },
-  { title: 'Leo pays.', text: 'The till says Paid, but not how. Only Leo’s phone shows that $8 of it was meal aid.' },
   {
-    title: 'The cashier refunds $5.',
-    text: 'The cashier knows about the refund, but not that $3 of it went back to meal aid. Leo’s phone shows both parts.',
+    title: 'Leo pays.',
+    text: 'Everyone pays the same way, with or without aid. The till says Paid, but not how. Only Leo’s phone shows that $8 of it was meal aid.',
+  },
+  {
+    title: 'Part of the order is wrong, so the cashier refunds $5.',
+    text: 'They know about the refund, but not that $3 of it went back to meal aid. Leo’s phone shows both parts.',
   },
   {
     title: 'Who had help?',

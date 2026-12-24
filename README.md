@@ -1,6 +1,6 @@
 # SameTray
 
-**A cashier can refund your lunch without finding out you had help paying for it.**
+**Meal aid helped pay for your lunch. The cashier can refund it and never know.**
 
 [Live demo](https://sametray.vercel.app) · [Recorded lunch](https://sametray.vercel.app/#recorded) · [Guess who had help](https://sametray.vercel.app/guess) · [Proof page](https://sametray.vercel.app/proof) · [Contract](https://testnet.bscscan.com/address/0x81fda7ecd451f4f34a4916acfdbd564a6e26a27e)
 
