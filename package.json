@@ -30,6 +30,7 @@
     "prettier:check": "prettier --check \"**/*.{js,json,md,ts,yml}\"",
     "prettier:write": "prettier --write \"**/*.{js,json,md,ts,yml}\"",
     "test": "hardhat test",
+    "compare": "hardhat run scripts/compare-tills.ts",
     "test:coverage": "hardhat test --coverage",
     "start": "npm run build:web && node web/server.mjs",
     "build:web": "node scripts/build-web.mjs"

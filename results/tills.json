@@ -1,0 +1,21 @@
+{
+  "what": "Local simulation. The first two tills are simple models. SameTray is the real contract on a local chain.",
+  "seed": 20261224,
+  "pairs": 100,
+  "lunches": 200,
+  "refundsThatIncludedAid": 56,
+  "toldApart": {
+    "tellsStaff": 100,
+    "quietCash": 0,
+    "sameTray": 0
+  },
+  "aidSentToTheWrongPlace": {
+    "tellsStaff": 0,
+    "quietCash": 176.1,
+    "sameTray": 0
+  },
+  "cashierAttemptsToOpenPrivateNumbers": {
+    "tried": 1200,
+    "refused": 1200
+  }
+}

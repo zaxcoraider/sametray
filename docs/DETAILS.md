@@ -77,6 +77,24 @@ We ran the same lunch and refund twice on BNB testnet, swapping which student ha
 
 The [proof page](https://sametray.vercel.app/proof) repeats the normal and swapped comparison in your own browser, step by step, reading straight from public BNB servers. The code is [`web/public/check.js`](../web/public/check.js).
 
+### Three tills, compared
+
+`npm run compare` puts the same 200 lunches through three tills, in 100 pairs. Both students in a pair have the same price and refund, and a coin flip decides which one has aid. It takes under a minute and needs no wallet or network.
+
+| Till             | What it is                                                            | Pairs told apart | Aid money paid out as cash |
+| ---------------- | --------------------------------------------------------------------- | ---------------- | -------------------------- |
+| Tells staff      | A simple model: staff see who has aid, so refunds follow the aid rule | 100 of 100       | $0                         |
+| Quiet, cash back | A simple model: staff see nothing, so every refund is cash            | 0 of 100         | $176.10                    |
+| SameTray         | The real contract on a local chain                                    | 0 of 100         | $0                         |
+
+- **Why the first till exists:** in a [Scottish Government trial](https://www.gov.scot/publications/free-school-meals-test-change-evaluation-expanded-eligibility-s1-s3-pupils-receipt-scottish-child-payment/pages/5/), tills told staff which pupils got free meals. That trial wasn't about refunds.
+- **What we compared for SameTray:** everything the cashier can read, and every public record of the payment and refund. The cashier also tried to open 1,200 private numbers and was refused every time.
+- **The first two results follow from how those tills work.** The test shows the choice they force, and that the real contract avoids it.
+- **Repeats:** two more runs with other random lunches (`SEED=7` and `SEED=99`) gave 0 of 100 and $0 for SameTray too.
+- **Not covered:** network fees, which a local chain can't show properly, and habits over many days. Prices here have nothing to do with who has aid. In real life they might.
+
+The code is [`scripts/compare-tills.ts`](../scripts/compare-tills.ts), and the saved result is [`results/tills.json`](../results/tills.json).
+
 ### Who had help?
 
 The [guess page](https://sametray.vercel.app/guess) shows two students with the same lunch and refund, and asks which one had aid. If the public record gives nothing obvious away, people should be right about half the time.

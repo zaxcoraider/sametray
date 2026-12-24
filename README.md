@@ -6,10 +6,20 @@
 
 ## Proof
 
+**100 pairs of lunches, three tills.** Same price and refund in each pair, but one student had meal aid.
+
+| Till                         | Showed the cashier who had aid | Aid money paid out as cash |
+| ---------------------------- | ------------------------------ | -------------------------- |
+| Tells staff who has aid      | 100 of 100 pairs               | $0                         |
+| Stays quiet, refunds in cash | 0 of 100                       | $176.10                    |
+| **SameTray**                 | **0 of 100**                   | **$0**                     |
+
+This is a local simulation. The first two tills are simple models we wrote, and SameTray is the real contract. Run it yourself with `npm run compare`, or read [how it works](docs/DETAILS.md#three-tills-compared).
+
 - **Same lunch, with and without meal aid: the public records matched in 13 of 13 comparisons.** Fees matched too, after removing two small effects that don't depend on the student.
 - **Check it yourself:** the [proof page](https://sametray.vercel.app/proof) compares 7 steps in your browser, straight from BNB's public servers.
 
-The students, café and money are pretend. The transactions are real, on BNB Smart Chain **Testnet**.
+In the live demo and on the proof page, the students, café and money are pretend. The transactions are real, on BNB Smart Chain **Testnet**.
 
 ## What it looks like
 
@@ -69,6 +79,7 @@ You need Node.js 22.23.4 or later. The tests need no wallet or test money.
 npm install
 npm run compile
 npm test
+npm run compare
 ```
 
 To run the whole app, see [the full details](docs/DETAILS.md#run-the-app). They also cover [who can decrypt what](docs/DETAILS.md#who-can-decrypt-what) and [how we tested the privacy](docs/DETAILS.md#how-we-tested-the-privacy). The path to real money is in [production.md](docs/production.md).
